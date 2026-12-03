@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="navy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home: Two Models, One Store · Java E-Commerce Models</title>
+<script>(function(){try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get("theme")||localStorage.getItem("java-ecom-course-theme")||"navy";r.setAttribute("data-theme",t==="white"?"white":"navy");var z=parseFloat(p.get("zoom")||localStorage.getItem("java-ecom-course-zoom"));if(z>=0.5&&z<=2)r.style.zoom=String(z)}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/lesson.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to lesson</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show topics">☰ Topics</button>
+  <a class="course" href="index.html">Java E-Commerce Models</a>
+  <span class="sep">/</span>
+  <p class="page-title">Home: Two Models, One Store</p>
+  <div class="zoom-switch" role="group" aria-label="Zoom. This percentage stays on every lesson.">
+    <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+    <button type="button" class="zoom-pct" data-zoom="reset" aria-label="Reset zoom to 100%">100%</button>
+    <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+  </div>
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button type="button" data-theme="navy" aria-pressed="true">Navy</button>
+    <button type="button" data-theme="white" aria-pressed="false">White</button>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="side-search"><input type="search" placeholder="Search lessons  ( / )" aria-label="Search lessons" autocomplete="off"></div><p class="search-empty" hidden>No lesson title matches.</p><h2>Topics</h2><ol class="topics"><li class="topic open" data-topic="start"><div class="topic-row"><a href="index.html" aria-current="true"><span class="num">1</span><span>Start &amp; Architecture</span></a><button type="button" class="twist" aria-expanded="true" aria-controls="lessons-start" aria-label="Hide lessons in Start &amp; Architecture"></button></div><ol class="lessons" id="lessons-start"><li><a href="index.html" aria-current="page"><span class="num">1.1</span><span>Home: Two Models, One Store</span></a></li><li><a href="request-journey.html"><span class="num">1.2</span><span>Anatomy of One Checkout Request</span></a></li></ol></li><li class="topic" data-topic="threads"><div class="topic-row"><a href="platform-threads.html"><span class="num">2</span><span>Request &amp; I/O Threading</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-threads" aria-label="Show lessons in Request &amp; I/O Threading"></button></div><ol class="lessons" id="lessons-threads"><li><a href="platform-threads.html"><span class="num">2.1</span><span>Servlet Thread-Per-Request (Tomcat Pool)</span></a></li><li><a href="virtual-threads.html"><span class="num">2.2</span><span>Java 21 Virtual Threads (Project Loom)</span></a></li><li><a href="db-connection-pools.html"><span class="num">2.3</span><span>HikariCP &amp; Database Connection Sizing</span></a></li></ol></li><li class="topic" data-topic="concurrency"><div class="topic-row"><a href="async-executors.html"><span class="num">3</span><span>Async &amp; Checkout Concurrency</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-concurrency" aria-label="Show lessons in Async &amp; Checkout Concurrency"></button></div><ol class="lessons" id="lessons-concurrency"><li><a href="async-executors.html"><span class="num">3.1</span><span>Bounded Executors, Bulkheads &amp; Kafka Consumers</span></a></li><li><a href="inventory-locking.html"><span class="num">3.2</span><span>Preventing Oversell: Optimistic, Pessimistic &amp; Atomic SQL</span></a></li><li><a href="context-and-outbox.html"><span class="num">3.3</span><span>ThreadContext, SecurityContext &amp; Transactional Outbox</span></a></li></ol></li><li class="topic" data-topic="dfd"><div class="topic-row"><a href="assets-and-actors.html"><span class="num">4</span><span>Threat Model Foundations</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-dfd" aria-label="Show lessons in Threat Model Foundations"></button></div><ol class="lessons" id="lessons-dfd"><li><a href="assets-and-actors.html"><span class="num">4.1</span><span>Assets, Threat Actors &amp; Security Goals</span></a></li><li><a href="dfd-trust-boundaries.html"><span class="num">4.2</span><span>Data Flow Diagram (DFD) &amp; Trust Boundaries</span></a></li><li><a href="stride-matrix.html"><span class="num">4.3</span><span>Applying STRIDE to Every E-Commerce Flow</span></a></li></ol></li><li class="topic" data-topic="attacks"><div class="topic-row"><a href="auth-and-session-threats.html"><span class="num">5</span><span>Java &amp; E-Commerce Attacks</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-attacks" aria-label="Show lessons in Java &amp; E-Commerce Attacks"></button></div><ol class="lessons" id="lessons-attacks"><li><a href="auth-and-session-threats.html"><span class="num">5.1</span><span>Authentication, JWT/Session &amp; IDOR Threats</span></a></li><li><a href="checkout-and-payment-threats.html"><span class="num">5.2</span><span>Price Tampering, TOCTOU Double-Spend &amp; Webhook Spoofing</span></a></li><li><a href="java-jvm-vulns.html"><span class="num">5.3</span><span>Java-Specific Threats: Deserialization, Injection &amp; SSRF</span></a></li></ol></li><li class="topic" data-topic="hardening"><div class="topic-row"><a href="dos-and-thread-starvation.html"><span class="num">6</span><span>Threads × Threats Hardening</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-hardening" aria-label="Show lessons in Threads × Threats Hardening"></button></div><ol class="lessons" id="lessons-hardening"><li><a href="dos-and-thread-starvation.html"><span class="num">6.1</span><span>Thread Starvation, Slowloris &amp; Resource Exhaustion DoS</span></a></li><li><a href="observability-and-incident.html"><span class="num">6.2</span><span>JVM Thread Dumps, Security Audit Logs &amp; Runbook</span></a></li></ol></li><li class="topic" data-topic="glossary"><div class="topic-row"><a href="glossary.html"><span class="num">7</span><span>Glossary</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-glossary" aria-label="Show lessons in Glossary"></button></div><ol class="lessons" id="lessons-glossary"><li><a href="glossary.html"><span class="num">7.1</span><span>Glossary</span></a></li></ol></li></ol><p class="note">Running system: CartCraft (Java 21 · Spring Boot 3.3 · PostgreSQL 16 · Redis 7 · Kafka · Stripe).</p></nav>
+<main id="content">
+<div class="card">
+<article class="lesson">
+<p class="eyebrow">Start &amp; Architecture · Lesson 1.1 · 1 of 2</p>
+<h1>Home: Two Models, One Store</h1>
+<p class="point"><strong>Point of this page.</strong> A production Java e-commerce store needs two models side by side: a Java Threading Model so concurrent buyers never stall or oversell stock, and a Security Threat Model so attackers cannot steal accounts, tamper with prices, or starve those threads.</p>
+<p>Meet <strong>CartCraft</strong>, the running Java web store we use on every page of this guide. CartCraft runs <strong>Java 21</strong> and <strong>Spring Boot 3.3</strong> on two Kubernetes pods (<code>4 vCPU</code>, <code>8 GiB RAM</code> each). During a flash sale, <code>2,500 requests/sec</code> arrive while <code>500</code> shoppers race to buy the last <code>50</code> units of <code>SKU-NVME-4TB</code> priced at <code>$249.00</code>.</p>
+<p>Engineers ask for a "thread model" or a "threat model" because both govern how requests survive real traffic. Concurrency bugs and security bugs even share failure modes: a race condition at checkout becomes a coupon double-spend exploit, a hung payment socket becomes a Denial-of-Service outage, and an uncleared <code>ThreadLocal</code> leaks one shopper's login to the next request.</p>
+
+<figure class="chart-block wide">
+  <h3>CartCraft: One Java Architecture Viewed Through Both Lenses</h3>
+  <svg class="diagram" viewBox="0 0 920 270" role="img" aria-label="CartCraft Java e-commerce architecture showing thread pools and trust boundaries">
+    <rect class="tb" x="180" y="14" width="726" height="242" rx="12"/>
+    <text class="twarn" x="194" y="34">TB1: Edge / WAF Boundary</text>
+    <rect class="tb-red" x="518" y="38" width="374" height="132" rx="10"/>
+    <text class="tbad" x="532" y="57">TB3: Private Data &amp; Messaging Tier</text>
+
+    <rect class="dbox" x="16" y="92" width="138" height="78" rx="9"/>
+    <text class="dtitle" x="85" y="122" text-anchor="middle">Shoppers &amp; Bots</text>
+    <text class="dsub" x="85" y="141" text-anchor="middle">2,500 req/s HTTPS</text>
+    <text class="dsub" x="85" y="157" text-anchor="middle">Untrusted Clients</text>
+
+    <line class="darrow" x1="154" y1="131" x2="196" y2="131"/>
+    <polygon class="dhead" points="204,131 196,126 196,136"/>
+
+    <rect class="dbox good" x="206" y="56" width="286" height="150" rx="10"/>
+    <text class="dtitle" x="349" y="82" text-anchor="middle">Spring Boot 3.3 Pod (×2)</text>
+    <text class="dsub" x="349" y="101" text-anchor="middle">Tomcat NIO / Java 21 Virtual Threads</text>
+    <rect class="dpanel fillaccent" x="222" y="112" width="120" height="40" rx="6"/>
+    <text class="dcode" x="282" y="136" text-anchor="middle">SecurityFilter</text>
+    <rect class="dpanel fillgood" x="354" y="112" width="122" height="40" rx="6"/>
+    <text class="dcode" x="415" y="136" text-anchor="middle">HikariCP (20)</text>
+    <text class="dsub" x="349" y="176" text-anchor="middle">Bounded Async &amp; Outbox Poller</text>
+    <text class="taccent" x="349" y="195" text-anchor="middle">TB2: Verified JWT / Session</text>
+
+    <line class="darrow" x1="492" y1="92" x2="540" y2="92"/>
+    <polygon class="dhead" points="548,92 540,87 540,97"/>
+    <line class="darrow" x1="492" y1="136" x2="540" y2="136"/>
+    <polygon class="dhead" points="548,136 540,131 540,141"/>
+    <line class="darrow" x1="492" y1="205" x2="540" y2="205"/>
+    <polygon class="dhead" points="548,205 540,200 540,210"/>
+
+    <rect class="dbox" x="550" y="66" width="160" height="46" rx="8"/>
+    <text class="dtitle" x="630" y="88" text-anchor="middle">PostgreSQL 16</text>
+    <text class="dsub" x="630" y="104" text-anchor="middle">Orders · Stock · Outbox</text>
+
+    <rect class="dbox" x="722" y="66" width="156" height="46" rx="8"/>
+    <text class="dtitle" x="800" y="88" text-anchor="middle">Redis 7 Cluster</text>
+    <text class="dsub" x="800" y="104" text-anchor="middle">Carts · Rate Limits</text>
+
+    <rect class="dbox" x="550" y="120" width="328" height="40" rx="8"/>
+    <text class="dtitle" x="714" y="144" text-anchor="middle">Kafka · order.placed (6 Partitions)</text>
+
+    <rect class="dbox warn" x="550" y="182" width="328" height="60" rx="8"/>
+    <text class="dtitle" x="714" y="206" text-anchor="middle">TB4: Stripe Payment API &amp; Webhooks</text>
+    <text class="dsub" x="714" y="225" text-anchor="middle">280 ms HTTPS I/O · HMAC-SHA256 + Idempotency</text>
+  </svg>
+  <div class="legend">
+    <span><i style="background:var(--accent)"></i>JVM Execution &amp; Data Flow</span>
+    <span><i style="background:var(--green)"></i>Bounded Pool / Security Control</span>
+    <span><i style="background:var(--yellow)"></i>External / Edge Trust Boundary</span>
+    <span><i style="background:var(--red)"></i>High-Sensitivity Data Boundary</span>
+  </div>
+  <p class="caption">Topics 1–3 model every thread and pool inside this diagram. Topics 4–6 model every trust boundary, attacker path, and defense.</p>
+</figure>
+
+<h2>Course Map</h2>
+<p class="muted">7 topics and 17 focused lessons. Every page uses the same CartCraft numbers, a visual diagram or interactive simulator, and production Java/Spring code.</p>
+<div class="course-map wide">
+  <a class="topic-card" href="index.html"><span class="tc-num">1</span><b>Start &amp; Architecture</b><span>CartCraft hardware, baseline latency numbers, and the 290 ms checkout timeline.</span><em>2 lessons</em></a>
+  <a class="topic-card" href="platform-threads.html"><span class="tc-num">2</span><b>Request &amp; I/O Threading</b><span>Tomcat worker pools, Little's Law, Java 21 virtual threads, and HikariCP sizing.</span><em>3 lessons</em></a>
+  <a class="topic-card" href="async-executors.html"><span class="tc-num">3</span><b>Async &amp; Checkout Concurrency</b><span>Bounded executors, Kafka consumers, preventing inventory oversell, and ThreadLocal safety.</span><em>3 lessons</em></a>
+  <a class="topic-card" href="assets-and-actors.html"><span class="tc-num">4</span><b>Threat Model Foundations</b><span>Crown-jewel assets, threat actors, Level-1 Data Flow Diagram, and STRIDE matrix.</span><em>3 lessons</em></a>
+  <a class="topic-card" href="auth-and-session-threats.html"><span class="tc-num">5</span><b>Java &amp; E-Commerce Attacks</b><span>JWT/IDOR flaws, price tampering, coupon TOCTOU races, webhook forgery, and JVM sinks.</span><em>3 lessons</em></a>
+  <a class="topic-card" href="dos-and-thread-starvation.html"><span class="tc-num">6</span><b>Threads × Threats Hardening</b><span>Thread-starvation DoS, circuit breakers, jcmd thread dumps, and audit runbooks.</span><em>2 lessons</em></a>
+  <a class="topic-card" href="glossary.html"><span class="tc-num">7</span><b>Glossary</b><span>Plain-English definitions of every concurrency and security term in the course.</span><em>1 lesson</em></a>
+</div>
+
+<h2>Running Numbers We Reuse Everywhere</h2>
+<div class="table-wrap wide">
+  <table>
+    <thead><tr><th>Component</th><th>Setting in CartCraft</th><th>Why It Matters</th></tr></thead>
+    <tbody>
+      <tr><td>App Pods</td><td><code>2 pods × 4 vCPU, 8 GiB RAM</code> (<code>-Xmx4g</code>)</td><td>Limits OS scheduling to 4 parallel CPU threads per pod and caps native thread stack memory.</td></tr>
+      <tr><td>Flash-Sale Load</td><td><code>2,500 req/s</code> total (<code>500 req/s</code> checkout)</td><td>High enough to saturate default 200-thread Tomcat pools when payment I/O slows down.</td></tr>
+      <tr><td>Hot Flash Item</td><td><code>SKU-NVME-4TB</code> · <code>$249.00</code> · <code>50 units</code></td><td>Creates extreme lock contention and race-condition attack incentives on one database row.</td></tr>
+      <tr><td>Database Pool</td><td>PostgreSQL 16 (<code>max_connections = 100</code>), <code>HikariCP = 20/pod</code></td><td>Forces thousands of request threads to share 20 short-lived JDBC connections per pod.</td></tr>
+      <tr><td>Checkout Latency</td><td><code>2 ms</code> CPU + <code>8 ms</code> DB/Redis + <code>280 ms</code> Stripe = <code>290 ms</code></td><td><code>99.3%</code> of request time is spent waiting on network sockets, not burning CPU.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="callout insight">
+  <span class="label">Insight</span>
+  Use the <code>− 100% +</code> zoom control or <code>Navy / White</code> switch in the top bar anytime—your choice stays locked across every lesson page. Press <code>/</code> to search lessons or <code>← →</code> to step between pages.
+</div>
+<div class="next"><span></span><a rel="next" href="request-journey.html">1.2 Anatomy of One Checkout Request →</a></div>
+</article>
+</div>
+</main>
+</div>
+<script src="assets/lesson.js"></script>
+</body>
+</html>

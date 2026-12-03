@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="navy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authentication, JWT/Session &amp; IDOR Threats · Java E-Commerce Models</title>
+<script>(function(){try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get("theme")||localStorage.getItem("java-ecom-course-theme")||"navy";r.setAttribute("data-theme",t==="white"?"white":"navy");var z=parseFloat(p.get("zoom")||localStorage.getItem("java-ecom-course-zoom"));if(z>=0.5&&z<=2)r.style.zoom=String(z)}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/lesson.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to lesson</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show topics">☰ Topics</button>
+  <a class="course" href="index.html">Java E-Commerce Models</a>
+  <span class="sep">/</span>
+  <p class="page-title">Authentication, JWT/Session &amp; IDOR Threats</p>
+  <div class="zoom-switch" role="group" aria-label="Zoom. This percentage stays on every lesson.">
+    <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+    <button type="button" class="zoom-pct" data-zoom="reset" aria-label="Reset zoom to 100%">100%</button>
+    <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+  </div>
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button type="button" data-theme="navy" aria-pressed="true">Navy</button>
+    <button type="button" data-theme="white" aria-pressed="false">White</button>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="side-search"><input type="search" placeholder="Search lessons  ( / )" aria-label="Search lessons" autocomplete="off"></div><p class="search-empty" hidden>No lesson title matches.</p><h2>Topics</h2><ol class="topics"><li class="topic" data-topic="start"><div class="topic-row"><a href="index.html"><span class="num">1</span><span>Start &amp; Architecture</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-start" aria-label="Show lessons in Start &amp; Architecture"></button></div><ol class="lessons" id="lessons-start"><li><a href="index.html"><span class="num">1.1</span><span>Home: Two Models, One Store</span></a></li><li><a href="request-journey.html"><span class="num">1.2</span><span>Anatomy of One Checkout Request</span></a></li></ol></li><li class="topic" data-topic="threads"><div class="topic-row"><a href="platform-threads.html"><span class="num">2</span><span>Request &amp; I/O Threading</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-threads" aria-label="Show lessons in Request &amp; I/O Threading"></button></div><ol class="lessons" id="lessons-threads"><li><a href="platform-threads.html"><span class="num">2.1</span><span>Servlet Thread-Per-Request (Tomcat Pool)</span></a></li><li><a href="virtual-threads.html"><span class="num">2.2</span><span>Java 21 Virtual Threads (Project Loom)</span></a></li><li><a href="db-connection-pools.html"><span class="num">2.3</span><span>HikariCP &amp; Database Connection Sizing</span></a></li></ol></li><li class="topic" data-topic="concurrency"><div class="topic-row"><a href="async-executors.html"><span class="num">3</span><span>Async &amp; Checkout Concurrency</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-concurrency" aria-label="Show lessons in Async &amp; Checkout Concurrency"></button></div><ol class="lessons" id="lessons-concurrency"><li><a href="async-executors.html"><span class="num">3.1</span><span>Bounded Executors, Bulkheads &amp; Kafka Consumers</span></a></li><li><a href="inventory-locking.html"><span class="num">3.2</span><span>Preventing Oversell: Optimistic, Pessimistic &amp; Atomic SQL</span></a></li><li><a href="context-and-outbox.html"><span class="num">3.3</span><span>ThreadContext, SecurityContext &amp; Transactional Outbox</span></a></li></ol></li><li class="topic" data-topic="dfd"><div class="topic-row"><a href="assets-and-actors.html"><span class="num">4</span><span>Threat Model Foundations</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-dfd" aria-label="Show lessons in Threat Model Foundations"></button></div><ol class="lessons" id="lessons-dfd"><li><a href="assets-and-actors.html"><span class="num">4.1</span><span>Assets, Threat Actors &amp; Security Goals</span></a></li><li><a href="dfd-trust-boundaries.html"><span class="num">4.2</span><span>Data Flow Diagram (DFD) &amp; Trust Boundaries</span></a></li><li><a href="stride-matrix.html"><span class="num">4.3</span><span>Applying STRIDE to Every E-Commerce Flow</span></a></li></ol></li><li class="topic open" data-topic="attacks"><div class="topic-row"><a href="auth-and-session-threats.html" aria-current="true"><span class="num">5</span><span>Java &amp; E-Commerce Attacks</span></a><button type="button" class="twist" aria-expanded="true" aria-controls="lessons-attacks" aria-label="Hide lessons in Java &amp; E-Commerce Attacks"></button></div><ol class="lessons" id="lessons-attacks"><li><a href="auth-and-session-threats.html" aria-current="page"><span class="num">5.1</span><span>Authentication, JWT/Session &amp; IDOR Threats</span></a></li><li><a href="checkout-and-payment-threats.html"><span class="num">5.2</span><span>Price Tampering, TOCTOU Double-Spend &amp; Webhook Spoofing</span></a></li><li><a href="java-jvm-vulns.html"><span class="num">5.3</span><span>Java-Specific Threats: Deserialization, Injection &amp; SSRF</span></a></li></ol></li><li class="topic" data-topic="hardening"><div class="topic-row"><a href="dos-and-thread-starvation.html"><span class="num">6</span><span>Threads × Threats Hardening</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-hardening" aria-label="Show lessons in Threads × Threats Hardening"></button></div><ol class="lessons" id="lessons-hardening"><li><a href="dos-and-thread-starvation.html"><span class="num">6.1</span><span>Thread Starvation, Slowloris &amp; Resource Exhaustion DoS</span></a></li><li><a href="observability-and-incident.html"><span class="num">6.2</span><span>JVM Thread Dumps, Security Audit Logs &amp; Runbook</span></a></li></ol></li><li class="topic" data-topic="glossary"><div class="topic-row"><a href="glossary.html"><span class="num">7</span><span>Glossary</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-glossary" aria-label="Show lessons in Glossary"></button></div><ol class="lessons" id="lessons-glossary"><li><a href="glossary.html"><span class="num">7.1</span><span>Glossary</span></a></li></ol></li></ol><p class="note">Running system: CartCraft (Java 21 · Spring Boot 3.3 · PostgreSQL 16 · Redis 7 · Kafka · Stripe).</p></nav>
+<main id="content">
+<div class="card">
+<article class="lesson">
+<p class="eyebrow">Java &amp; E-Commerce Attacks · Lesson 5.1 · 1 of 3</p>
+<h1>Authentication, JWT/Session &amp; IDOR Threats</h1>
+<p class="point"><strong>Point of this page.</strong> Authentication proves who the shopper is, but Broken Object Level Authorization (IDOR)—forgetting to verify that the caller owns the requested order or cart—is the #1 breach vector in e-commerce APIs.</p>
+<p>CartCraft supports browser sessions (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code> cookies backed by Redis) and mobile/SPA Bearer tokens (short-lived 15-minute <strong>RS256/ES256 JWTs</strong>). Three high-impact attacks target this layer:</p>
+<ol class="steps">
+  <li><div><strong>JWT Verification Flaws:</strong> Accepting unsigned <code>alg: none</code>, confusing asymmetric RS256 public keys as HMAC secrets, or failing to check <code>iss</code> (issuer) and <code>aud</code> (<code>cartcraft-api</code>) so tokens from a staging/partner app work on production!</div></li>
+  <li><div><strong>IDOR / BOLA (OWASP API1):</strong> Checking <code>@PreAuthorize("hasRole('USER')")</code> proves the caller logged in, <em>not</em> that order <code>ord_88412</code> belongs to them.</div></li>
+  <li><div><strong>Mass Assignment:</strong> Binding JSON directly into a mutable <code>UserEntity</code> lets an attacker inject <code>"role": "ADMIN"</code> or <code>"loyaltyPoints": 999999</code>.</div></li>
+</ol>
+
+<figure class="chart-block wide">
+  <h3>IDOR Attack vs. Principal-Scoped Repository Query</h3>
+  <svg class="diagram" viewBox="0 0 900 185" role="img" aria-label="IDOR attack reading another shopper's order versus scoping repository SQL with authenticated userId">
+    <rect class="dbox bad" x="16" y="22" width="420" height="142" rx="9"/>
+    <text class="tbad" x="226" y="48" text-anchor="middle">Vulnerable: Lookup by ID Alone</text>
+    <text class="dcode" x="34" y="78">Attacker JWT: sub = "usr_999"</text>
+    <text class="dcode" x="34" y="102">GET /api/v1/orders/ord_10042</text>
+    <text class="dcode" x="34" y="126">orderRepo.findById("ord_10042") → 200 OK!</text>
+    <text class="tbad" x="226" y="150" text-anchor="middle">Leaks usr_101's address, phone, &amp; items</text>
+
+    <rect class="dbox good" x="464" y="22" width="420" height="142" rx="9"/>
+    <text class="tgood" x="674" y="48" text-anchor="middle">Hardened: Composite Ownership Query</text>
+    <text class="dcode" x="482" y="78">SELECT * FROM orders</text>
+    <text class="dcode" x="482" y="100">WHERE public_id = :id AND user_id = :jwtSub</text>
+    <text class="dsub" x="674" y="125" text-anchor="middle">Returns Optional.empty() → 404 Not Found</text>
+    <text class="tgood" x="674" y="150" text-anchor="middle">Doesn't even reveal whether ord_10042 exists!</text>
+  </svg>
+  <div class="legend">
+    <span><i style="background:var(--red)"></i>Broken Object Level Authorization (IDOR)</span>
+    <span><i style="background:var(--green)"></i>SQL-Enforced Ownership Check</span>
+  </div>
+</figure>
+
+<h2>Worked Example: Spring Security 6 FilterChain + Audience Validator + Ownership Query</h2>
+<pre><code>@Configuration
+@EnableMethodSecurity
+public class SecurityConfig {
+
+    @Bean
+    SecurityFilterChain apiSecurity(HttpSecurity http) throws Exception {
+        return http
+            .csrf(csrf -&gt; csrf.ignoringRequestMatchers("/api/**", "/webhooks/stripe"))
+            .sessionManagement(sm -&gt; sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .authorizeHttpRequests(auth -&gt; auth
+                .requestMatchers(HttpMethod.GET, "/api/v1/products/**").permitAll()
+                .requestMatchers("/webhooks/stripe").permitAll() // Verified by HMAC signature
+                .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
+                .anyRequest().authenticated()
+            )
+            .oauth2ResourceServer(oauth -&gt; oauth.jwt(Customizer.withDefaults()))
+            .headers(h -&gt; h.contentSecurityPolicy(csp -&gt;
+                csp.policyDirectives("default-src 'self'; frame-src https://js.stripe.com")))
+            .build();
+    }
+
+    @Bean
+    JwtDecoder jwtDecoder(OAuth2ResourceServerProperties props) {
+        NimbusJwtDecoder decoder = NimbusJwtDecoder
+            .withJwkSetUri(props.getJwt().getJwkSetUri())
+            .jwsAlgorithm(SignatureAlgorithm.RS256) // Explicitly pin algorithm!
+            .build();
+        OAuth2TokenValidator&lt;Jwt&gt; withIssuer = JwtValidators.createDefaultWithIssuer(props.getJwt().getIssuerUri());
+        OAuth2TokenValidator&lt;Jwt&gt; withAudience = new JwtClaimValidator&lt;List&lt;String&gt;&gt;(
+            JwtClaimNames.AUD, aud -&gt; aud != null &amp;&amp; aud.contains("cartcraft-api"));
+        decoder.setJwtValidator(new DelegatingOAuth2TokenValidator&lt;&gt;(withIssuer, withAudience));
+        return decoder;
+    }
+}</code></pre>
+
+<pre><code>@GetMapping("/api/v1/orders/{publicId}")
+public OrderView getOrder(@PathVariable String publicId, @AuthenticationPrincipal Jwt jwt) {
+    return orderRepository.findByPublicIdAndUserId(publicId, jwt.getSubject())
+        .map(OrderView::from)
+        .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND));
+}</code></pre>
+<div class="next"><a rel="prev" href="stride-matrix.html">← 4.3 Applying STRIDE to Every E-Commerce Flow</a><a rel="next" href="checkout-and-payment-threats.html">5.2 Price Tampering, TOCTOU Double-Spend &amp; Webhook Spoofing →</a></div>
+</article>
+</div>
+</main>
+</div>
+<script src="assets/lesson.js"></script>
+</body>
+</html>

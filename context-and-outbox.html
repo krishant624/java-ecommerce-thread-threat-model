@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="navy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThreadContext, SecurityContext &amp; Transactional Outbox · Java E-Commerce Models</title>
+<script>(function(){try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get("theme")||localStorage.getItem("java-ecom-course-theme")||"navy";r.setAttribute("data-theme",t==="white"?"white":"navy");var z=parseFloat(p.get("zoom")||localStorage.getItem("java-ecom-course-zoom"));if(z>=0.5&&z<=2)r.style.zoom=String(z)}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/lesson.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to lesson</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show topics">☰ Topics</button>
+  <a class="course" href="index.html">Java E-Commerce Models</a>
+  <span class="sep">/</span>
+  <p class="page-title">ThreadContext, SecurityContext &amp; Transactional Outbox</p>
+  <div class="zoom-switch" role="group" aria-label="Zoom. This percentage stays on every lesson.">
+    <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+    <button type="button" class="zoom-pct" data-zoom="reset" aria-label="Reset zoom to 100%">100%</button>
+    <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+  </div>
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button type="button" data-theme="navy" aria-pressed="true">Navy</button>
+    <button type="button" data-theme="white" aria-pressed="false">White</button>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="side-search"><input type="search" placeholder="Search lessons  ( / )" aria-label="Search lessons" autocomplete="off"></div><p class="search-empty" hidden>No lesson title matches.</p><h2>Topics</h2><ol class="topics"><li class="topic" data-topic="start"><div class="topic-row"><a href="index.html"><span class="num">1</span><span>Start &amp; Architecture</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-start" aria-label="Show lessons in Start &amp; Architecture"></button></div><ol class="lessons" id="lessons-start"><li><a href="index.html"><span class="num">1.1</span><span>Home: Two Models, One Store</span></a></li><li><a href="request-journey.html"><span class="num">1.2</span><span>Anatomy of One Checkout Request</span></a></li></ol></li><li class="topic" data-topic="threads"><div class="topic-row"><a href="platform-threads.html"><span class="num">2</span><span>Request &amp; I/O Threading</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-threads" aria-label="Show lessons in Request &amp; I/O Threading"></button></div><ol class="lessons" id="lessons-threads"><li><a href="platform-threads.html"><span class="num">2.1</span><span>Servlet Thread-Per-Request (Tomcat Pool)</span></a></li><li><a href="virtual-threads.html"><span class="num">2.2</span><span>Java 21 Virtual Threads (Project Loom)</span></a></li><li><a href="db-connection-pools.html"><span class="num">2.3</span><span>HikariCP &amp; Database Connection Sizing</span></a></li></ol></li><li class="topic open" data-topic="concurrency"><div class="topic-row"><a href="async-executors.html" aria-current="true"><span class="num">3</span><span>Async &amp; Checkout Concurrency</span></a><button type="button" class="twist" aria-expanded="true" aria-controls="lessons-concurrency" aria-label="Hide lessons in Async &amp; Checkout Concurrency"></button></div><ol class="lessons" id="lessons-concurrency"><li><a href="async-executors.html"><span class="num">3.1</span><span>Bounded Executors, Bulkheads &amp; Kafka Consumers</span></a></li><li><a href="inventory-locking.html"><span class="num">3.2</span><span>Preventing Oversell: Optimistic, Pessimistic &amp; Atomic SQL</span></a></li><li><a href="context-and-outbox.html" aria-current="page"><span class="num">3.3</span><span>ThreadContext, SecurityContext &amp; Transactional Outbox</span></a></li></ol></li><li class="topic" data-topic="dfd"><div class="topic-row"><a href="assets-and-actors.html"><span class="num">4</span><span>Threat Model Foundations</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-dfd" aria-label="Show lessons in Threat Model Foundations"></button></div><ol class="lessons" id="lessons-dfd"><li><a href="assets-and-actors.html"><span class="num">4.1</span><span>Assets, Threat Actors &amp; Security Goals</span></a></li><li><a href="dfd-trust-boundaries.html"><span class="num">4.2</span><span>Data Flow Diagram (DFD) &amp; Trust Boundaries</span></a></li><li><a href="stride-matrix.html"><span class="num">4.3</span><span>Applying STRIDE to Every E-Commerce Flow</span></a></li></ol></li><li class="topic" data-topic="attacks"><div class="topic-row"><a href="auth-and-session-threats.html"><span class="num">5</span><span>Java &amp; E-Commerce Attacks</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-attacks" aria-label="Show lessons in Java &amp; E-Commerce Attacks"></button></div><ol class="lessons" id="lessons-attacks"><li><a href="auth-and-session-threats.html"><span class="num">5.1</span><span>Authentication, JWT/Session &amp; IDOR Threats</span></a></li><li><a href="checkout-and-payment-threats.html"><span class="num">5.2</span><span>Price Tampering, TOCTOU Double-Spend &amp; Webhook Spoofing</span></a></li><li><a href="java-jvm-vulns.html"><span class="num">5.3</span><span>Java-Specific Threats: Deserialization, Injection &amp; SSRF</span></a></li></ol></li><li class="topic" data-topic="hardening"><div class="topic-row"><a href="dos-and-thread-starvation.html"><span class="num">6</span><span>Threads × Threats Hardening</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-hardening" aria-label="Show lessons in Threads × Threats Hardening"></button></div><ol class="lessons" id="lessons-hardening"><li><a href="dos-and-thread-starvation.html"><span class="num">6.1</span><span>Thread Starvation, Slowloris &amp; Resource Exhaustion DoS</span></a></li><li><a href="observability-and-incident.html"><span class="num">6.2</span><span>JVM Thread Dumps, Security Audit Logs &amp; Runbook</span></a></li></ol></li><li class="topic" data-topic="glossary"><div class="topic-row"><a href="glossary.html"><span class="num">7</span><span>Glossary</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-glossary" aria-label="Show lessons in Glossary"></button></div><ol class="lessons" id="lessons-glossary"><li><a href="glossary.html"><span class="num">7.1</span><span>Glossary</span></a></li></ol></li></ol><p class="note">Running system: CartCraft (Java 21 · Spring Boot 3.3 · PostgreSQL 16 · Redis 7 · Kafka · Stripe).</p></nav>
+<main id="content">
+<div class="card">
+<article class="lesson">
+<p class="eyebrow">Async &amp; Checkout Concurrency · Lesson 3.3 · 3 of 3</p>
+<h1>ThreadContext, SecurityContext &amp; Transactional Outbox</h1>
+<p class="point"><strong>Point of this page.</strong> Pooled threads reuse ThreadLocal memory across requests—so MDC trace IDs and Spring Security identities must be explicitly copied and cleared—while a Transactional Outbox thread keeps PostgreSQL and Kafka consistent.</p>
+<p>This lesson is the exact bridge between our <strong>Threading Model</strong> and our <strong>Security Threat Model</strong>. Spring Security stores the logged-in user in <code>SecurityContextHolder</code> (backed by a <code>ThreadLocal</code>), and SLF4J stores <code>traceId</code> and <code>userId</code> in <code>MDC</code> (also a <code>ThreadLocal</code>).</p>
+<p>Two dangerous bugs happen in pooled Java servers when <code>ThreadLocal</code> is mishandled:</p>
+<ol class="steps">
+  <li><div><strong>Identity Bleed on Thread Reuse (Security Critical!):</strong> A custom filter sets a <code>ThreadLocal&lt;TenantContext&gt;</code> on <code>exec-7</code> without a <code>finally { context.remove(); }</code> block. When <code>exec-7</code> serves the next anonymous visitor, it still sees the previous VIP customer's tenant/user ID!</div></li>
+  <li><div><strong>Context Loss Across @Async Handoffs:</strong> When a request thread submits a task to <code>invoiceCpuExecutor</code>, the worker thread has an empty <code>MDC</code> and <code>null</code> <code>SecurityContext</code> unless a <code>TaskDecorator</code> copies and cleans it up (or Java 21+ <code>ScopedValue</code> is used).</div></li>
+</ol>
+
+<figure class="chart-block wide">
+  <h3>Safe Thread Context Lifecycle &amp; Transactional Outbox Relay</h3>
+  <svg class="diagram" viewBox="0 0 900 205" role="img" aria-label="Safe ThreadLocal cleanup in finally block and transactional outbox poller thread">
+    <rect class="dbox good" x="16" y="22" width="420" height="162" rx="10"/>
+    <text class="tgood" x="226" y="48" text-anchor="middle">1. Request Filter + TaskDecorator</text>
+    <text class="dcode" x="36" y="76">try { MDC.put("reqId", id); chain.doFilter(); }</text>
+    <text class="dcode" x="36" y="100">finally { MDC.clear(); SecurityContextHolder.clear(); }</text>
+    <text class="dsub" x="226" y="132" text-anchor="middle">Java 21+ alternative: ScopedValue.where(USER, u).run(...)</text>
+    <text class="tgood" x="226" y="158" text-anchor="middle">Immutable &amp; auto-cleared when scope exits!</text>
+
+    <rect class="dbox" x="464" y="22" width="420" height="162" rx="10"/>
+    <text class="taccent" x="674" y="48" text-anchor="middle">2. Transactional Outbox Relay Thread</text>
+    <text class="dcode" x="484" y="76">TX: INSERT orders + INSERT outbox_events (1 commit)</text>
+    <text class="dcode" x="484" y="100">Poller: SELECT ... FOR UPDATE SKIP LOCKED LIMIT 50</text>
+    <text class="dsub" x="674" y="132" text-anchor="middle">Publishes to Kafka → marks published_at = now()</text>
+    <text class="tgood" x="674" y="158" text-anchor="middle">Zero lost events if pod crashes mid-checkout</text>
+  </svg>
+  <div class="legend">
+    <span><i style="background:var(--green)"></i>Guaranteed Cleanup / Atomic Delivery</span>
+    <span><i style="background:var(--accent)"></i>SKIP LOCKED Multi-Pod Poller</span>
+  </div>
+</figure>
+
+<h2>Worked Example: Leak-Proof TaskDecorator + SKIP LOCKED Outbox Worker</h2>
+<p>Notice <code>FOR UPDATE SKIP LOCKED</code> in the Outbox poller SQL below: both CartCraft pods run the scheduled poller thread concurrently without ever locking each other or publishing the same order twice.</p>
+
+<pre><code>@Bean
+public TaskDecorator mdcAndSecurityDecorator() {
+    return runnable -&gt; {
+        Map&lt;String, String&gt; callerMdc = MDC.getCopyOfContextMap();
+        SecurityContext callerAuth = SecurityContextHolder.getContext();
+        return () -&gt; {
+            try {
+                if (callerMdc != null) MDC.setContextMap(callerMdc);
+                SecurityContextHolder.setContext(callerAuth);
+                runnable.run();
+            } finally {
+                // ALWAYS scrub pooled worker thread before it returns to pool!
+                MDC.clear();
+                SecurityContextHolder.clearContext();
+            }
+        };
+    };
+}</code></pre>
+
+<pre><code>-- Outbox relay query run every 200 ms by each pod's single-thread scheduler
+SELECT id, aggregate_id, payload_json
+  FROM outbox_events
+ WHERE published_at IS NULL
+ ORDER BY created_at ASC
+ LIMIT 50
+   FOR UPDATE SKIP LOCKED;</code></pre>
+
+<div class="callout mistake">
+  <span class="label">Mistake</span>
+  Using <code>InheritableThreadLocal</code> with thread pools. A worker thread inherits values only once when the thread is <em>first created</em>, permanently stamping the first shopper's user ID onto jobs run hours later!
+</div>
+<div class="next"><a rel="prev" href="inventory-locking.html">← 3.2 Preventing Oversell: Optimistic, Pessimistic &amp; Atomic SQL</a><a rel="next" href="assets-and-actors.html">4.1 Assets, Threat Actors &amp; Security Goals →</a></div>
+</article>
+</div>
+</main>
+</div>
+<script src="assets/lesson.js"></script>
+</body>
+</html>

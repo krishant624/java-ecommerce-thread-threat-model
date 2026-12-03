@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="navy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomy of One Checkout Request · Java E-Commerce Models</title>
+<script>(function(){try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get("theme")||localStorage.getItem("java-ecom-course-theme")||"navy";r.setAttribute("data-theme",t==="white"?"white":"navy");var z=parseFloat(p.get("zoom")||localStorage.getItem("java-ecom-course-zoom"));if(z>=0.5&&z<=2)r.style.zoom=String(z)}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/lesson.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to lesson</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show topics">☰ Topics</button>
+  <a class="course" href="index.html">Java E-Commerce Models</a>
+  <span class="sep">/</span>
+  <p class="page-title">Anatomy of One Checkout Request</p>
+  <div class="zoom-switch" role="group" aria-label="Zoom. This percentage stays on every lesson.">
+    <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+    <button type="button" class="zoom-pct" data-zoom="reset" aria-label="Reset zoom to 100%">100%</button>
+    <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+  </div>
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button type="button" data-theme="navy" aria-pressed="true">Navy</button>
+    <button type="button" data-theme="white" aria-pressed="false">White</button>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="side-search"><input type="search" placeholder="Search lessons  ( / )" aria-label="Search lessons" autocomplete="off"></div><p class="search-empty" hidden>No lesson title matches.</p><h2>Topics</h2><ol class="topics"><li class="topic open" data-topic="start"><div class="topic-row"><a href="index.html" aria-current="true"><span class="num">1</span><span>Start &amp; Architecture</span></a><button type="button" class="twist" aria-expanded="true" aria-controls="lessons-start" aria-label="Hide lessons in Start &amp; Architecture"></button></div><ol class="lessons" id="lessons-start"><li><a href="index.html"><span class="num">1.1</span><span>Home: Two Models, One Store</span></a></li><li><a href="request-journey.html" aria-current="page"><span class="num">1.2</span><span>Anatomy of One Checkout Request</span></a></li></ol></li><li class="topic" data-topic="threads"><div class="topic-row"><a href="platform-threads.html"><span class="num">2</span><span>Request &amp; I/O Threading</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-threads" aria-label="Show lessons in Request &amp; I/O Threading"></button></div><ol class="lessons" id="lessons-threads"><li><a href="platform-threads.html"><span class="num">2.1</span><span>Servlet Thread-Per-Request (Tomcat Pool)</span></a></li><li><a href="virtual-threads.html"><span class="num">2.2</span><span>Java 21 Virtual Threads (Project Loom)</span></a></li><li><a href="db-connection-pools.html"><span class="num">2.3</span><span>HikariCP &amp; Database Connection Sizing</span></a></li></ol></li><li class="topic" data-topic="concurrency"><div class="topic-row"><a href="async-executors.html"><span class="num">3</span><span>Async &amp; Checkout Concurrency</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-concurrency" aria-label="Show lessons in Async &amp; Checkout Concurrency"></button></div><ol class="lessons" id="lessons-concurrency"><li><a href="async-executors.html"><span class="num">3.1</span><span>Bounded Executors, Bulkheads &amp; Kafka Consumers</span></a></li><li><a href="inventory-locking.html"><span class="num">3.2</span><span>Preventing Oversell: Optimistic, Pessimistic &amp; Atomic SQL</span></a></li><li><a href="context-and-outbox.html"><span class="num">3.3</span><span>ThreadContext, SecurityContext &amp; Transactional Outbox</span></a></li></ol></li><li class="topic" data-topic="dfd"><div class="topic-row"><a href="assets-and-actors.html"><span class="num">4</span><span>Threat Model Foundations</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-dfd" aria-label="Show lessons in Threat Model Foundations"></button></div><ol class="lessons" id="lessons-dfd"><li><a href="assets-and-actors.html"><span class="num">4.1</span><span>Assets, Threat Actors &amp; Security Goals</span></a></li><li><a href="dfd-trust-boundaries.html"><span class="num">4.2</span><span>Data Flow Diagram (DFD) &amp; Trust Boundaries</span></a></li><li><a href="stride-matrix.html"><span class="num">4.3</span><span>Applying STRIDE to Every E-Commerce Flow</span></a></li></ol></li><li class="topic" data-topic="attacks"><div class="topic-row"><a href="auth-and-session-threats.html"><span class="num">5</span><span>Java &amp; E-Commerce Attacks</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-attacks" aria-label="Show lessons in Java &amp; E-Commerce Attacks"></button></div><ol class="lessons" id="lessons-attacks"><li><a href="auth-and-session-threats.html"><span class="num">5.1</span><span>Authentication, JWT/Session &amp; IDOR Threats</span></a></li><li><a href="checkout-and-payment-threats.html"><span class="num">5.2</span><span>Price Tampering, TOCTOU Double-Spend &amp; Webhook Spoofing</span></a></li><li><a href="java-jvm-vulns.html"><span class="num">5.3</span><span>Java-Specific Threats: Deserialization, Injection &amp; SSRF</span></a></li></ol></li><li class="topic" data-topic="hardening"><div class="topic-row"><a href="dos-and-thread-starvation.html"><span class="num">6</span><span>Threads × Threats Hardening</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-hardening" aria-label="Show lessons in Threads × Threats Hardening"></button></div><ol class="lessons" id="lessons-hardening"><li><a href="dos-and-thread-starvation.html"><span class="num">6.1</span><span>Thread Starvation, Slowloris &amp; Resource Exhaustion DoS</span></a></li><li><a href="observability-and-incident.html"><span class="num">6.2</span><span>JVM Thread Dumps, Security Audit Logs &amp; Runbook</span></a></li></ol></li><li class="topic" data-topic="glossary"><div class="topic-row"><a href="glossary.html"><span class="num">7</span><span>Glossary</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-glossary" aria-label="Show lessons in Glossary"></button></div><ol class="lessons" id="lessons-glossary"><li><a href="glossary.html"><span class="num">7.1</span><span>Glossary</span></a></li></ol></li></ol><p class="note">Running system: CartCraft (Java 21 · Spring Boot 3.3 · PostgreSQL 16 · Redis 7 · Kafka · Stripe).</p></nav>
+<main id="content">
+<div class="card">
+<article class="lesson">
+<p class="eyebrow">Start &amp; Architecture · Lesson 1.2 · 2 of 2</p>
+<h1>Anatomy of One Checkout Request</h1>
+<p class="point"><strong>Point of this page.</strong> A Java checkout thread spends less than 1% of its life running Java bytecode on a CPU core and over 99% parked waiting on Redis, PostgreSQL, and the payment gateway.</p>
+<p>Before designing thread pools or security controls, trace what one thread actually does during <code>POST /api/v1/checkout</code>. In CartCraft, a shopper clicks <strong>Pay $249.00</strong>. From the moment Tomcat reads the HTTP bytes until it writes <code>201 Created</code>, <strong>290 milliseconds</strong> pass on the wall clock.</p>
+<p>Beginners assume a busy server has pegged CPUs. In e-commerce, the opposite happens: a server runs out of threads while CPU sits at <code>15%</code>, because almost every millisecond is spent waiting on network replies.</p>
+
+<figure class="chart-block wide">
+  <h3>Wall-Clock Timeline of POST /api/v1/checkout (290 ms Total)</h3>
+  <svg class="diagram" viewBox="0 0 900 175" role="img" aria-label="Checkout request timeline showing 2ms CPU versus 288ms I/O wait">
+    <rect class="dpanel fillgood" x="20" y="38" width="48" height="58" rx="6"/>
+    <text class="tgood" x="44" y="64" text-anchor="middle">1 ms</text>
+    <text class="dsub" x="44" y="82" text-anchor="middle">JWT+JSON</text>
+
+    <rect class="dpanel fillaccent" x="74" y="38" width="76" height="58" rx="6"/>
+    <text class="taccent" x="112" y="64" text-anchor="middle">2 ms</text>
+    <text class="dsub" x="112" y="82" text-anchor="middle">Redis Cart</text>
+
+    <rect class="dpanel fillaccent" x="156" y="38" width="110" height="58" rx="6"/>
+    <text class="taccent" x="211" y="64" text-anchor="middle">4 ms</text>
+    <text class="dsub" x="211" y="82" text-anchor="middle">SQL Reserve</text>
+
+    <rect class="dpanel fillwarn" x="272" y="38" width="470" height="58" rx="6"/>
+    <text class="twarn" x="507" y="64" text-anchor="middle">280 ms Blocked on External HTTPS (Stripe PaymentIntent)</text>
+    <text class="dsub" x="507" y="82" text-anchor="middle">Thread state: WAITING / PARKING — 0% CPU used</text>
+
+    <rect class="dpanel fillaccent" x="748" y="38" width="84" height="58" rx="6"/>
+    <text class="taccent" x="790" y="64" text-anchor="middle">2 ms</text>
+    <text class="dsub" x="790" y="82" text-anchor="middle">SQL+Outbox</text>
+
+    <rect class="dpanel fillgood" x="838" y="38" width="44" height="58" rx="6"/>
+    <text class="tgood" x="860" y="64" text-anchor="middle">1 ms</text>
+    <text class="dsub" x="860" y="82" text-anchor="middle">201 OK</text>
+
+    <line class="darrow" x1="20" y1="125" x2="882" y2="125"/>
+    <text class="dsub" x="450" y="148" text-anchor="middle">Total Wall Time = 290 ms · Active CPU Time = 2 ms (0.7%) · Network &amp; DB I/O Wait = 288 ms (99.3%)</text>
+  </svg>
+  <div class="legend">
+    <span><i style="background:var(--green)"></i>On-CPU Java Execution (2 ms)</span>
+    <span><i style="background:var(--accent)"></i>Internal VPC I/O: Redis + PostgreSQL (6–8 ms)</span>
+    <span><i style="background:var(--yellow)"></i>External Internet Payment I/O (280 ms)</span>
+  </div>
+</figure>
+
+<div class="widget wide" data-widget="latency-split">
+  <h3>Interactive Explorer: CPU Work vs. I/O Wait Ratio</h3>
+  <div class="widget-controls">
+    <label><span>Java CPU Time: <b data-out="cpu-v">2 ms</b></span><input type="range" data-in="cpu" min="1" max="30" value="2"></label>
+    <label><span>Redis + PostgreSQL I/O: <b data-out="db-v">8 ms</b></span><input type="range" data-in="db" min="2" max="80" value="8"></label>
+    <label><span>Payment API HTTPS I/O: <b data-out="pay-v">280 ms</b></span><input type="range" data-in="pay" min="20" max="1500" step="10" value="280"></label>
+  </div>
+  <div class="meter-bar" aria-label="Time split bar">
+    <div class="meter-seg good" data-seg="cpu" style="width:1%"></div>
+    <div class="meter-seg accent" data-seg="db" style="width:3%"></div>
+    <div class="meter-seg warn" data-seg="pay" style="width:96%"></div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><span class="k-label">Total Wall Time</span><span class="k-val" data-out="total">290 ms</span></div>
+    <div class="kpi"><span class="k-label">Time Spent Waiting</span><span class="k-val warn" data-out="io-pct">99.3%</span></div>
+    <div class="kpi"><span class="k-label">4-vCPU Theoretical Ceiling</span><span class="k-val good" data-out="cpu-cap">2,000 req/s</span></div>
+  </div>
+  <p class="widget-note" data-out="note"></p>
+</div>
+
+<div class="callout analogy">
+  <span class="label">Analogy</span>
+  Imagine a store cashier who takes 2 seconds to scan an item, then stands frozen at the register for 4.5 minutes waiting for a bank fax. You do not need faster cashiers—you need a way for cashiers to set the order aside while the bank replies.
+</div>
+
+<h2>Worked Example: Splitting the Transaction Around External I/O</h2>
+<p>Notice in the timeline above that PostgreSQL runs in <strong>two short hops</strong> (4 ms reserve, then 2 ms confirm), never wrapping the 280 ms Stripe call inside <code>@Transactional</code>. Holding a database connection open during an external HTTP call exhausts HikariCP in under a second.</p>
+
+<pre><code>@Service
+public class CheckoutOrchestrator {
+
+    public OrderReceipt checkout(UserPrincipal user, CheckoutRequest req) {
+        // 1. Short DB transaction #1 (~4 ms): reserve stock &amp; write PENDING order
+        PendingOrder pending = orderTxService.reserveStockAndCreatePending(user.id(), req);
+
+        // 2. NO DB connection held here (~280 ms): call external payment API with timeout
+        PaymentResult payment = stripeClient.authorize(
+            pending.orderId(), pending.totalCents(), req.idempotencyKey()
+        );
+
+        // 3. Short DB transaction #2 (~2 ms): mark PAID + insert outbox row atomically
+        return orderTxService.completeOrCompensate(pending.orderId(), payment);
+    }
+}</code></pre>
+
+<div class="callout mistake">
+  <span class="label">Mistake</span>
+  Putting <code>@Transactional</code> on the outer <code>checkout()</code> method. That checks out one of your 20 HikariCP connections and holds it hostage for all 280 ms of Stripe network latency.
+</div>
+<div class="next"><a rel="prev" href="index.html">← 1.1 Home: Two Models, One Store</a><a rel="next" href="platform-threads.html">2.1 Servlet Thread-Per-Request (Tomcat Pool) →</a></div>
+</article>
+</div>
+</main>
+</div>
+<script src="assets/lesson.js"></script>
+</body>
+</html>

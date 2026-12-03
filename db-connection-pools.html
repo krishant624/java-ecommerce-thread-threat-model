@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="navy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HikariCP &amp; Database Connection Sizing · Java E-Commerce Models</title>
+<script>(function(){try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get("theme")||localStorage.getItem("java-ecom-course-theme")||"navy";r.setAttribute("data-theme",t==="white"?"white":"navy");var z=parseFloat(p.get("zoom")||localStorage.getItem("java-ecom-course-zoom"));if(z>=0.5&&z<=2)r.style.zoom=String(z)}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/lesson.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to lesson</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show topics">☰ Topics</button>
+  <a class="course" href="index.html">Java E-Commerce Models</a>
+  <span class="sep">/</span>
+  <p class="page-title">HikariCP &amp; Database Connection Sizing</p>
+  <div class="zoom-switch" role="group" aria-label="Zoom. This percentage stays on every lesson.">
+    <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+    <button type="button" class="zoom-pct" data-zoom="reset" aria-label="Reset zoom to 100%">100%</button>
+    <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+  </div>
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button type="button" data-theme="navy" aria-pressed="true">Navy</button>
+    <button type="button" data-theme="white" aria-pressed="false">White</button>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="side-search"><input type="search" placeholder="Search lessons  ( / )" aria-label="Search lessons" autocomplete="off"></div><p class="search-empty" hidden>No lesson title matches.</p><h2>Topics</h2><ol class="topics"><li class="topic" data-topic="start"><div class="topic-row"><a href="index.html"><span class="num">1</span><span>Start &amp; Architecture</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-start" aria-label="Show lessons in Start &amp; Architecture"></button></div><ol class="lessons" id="lessons-start"><li><a href="index.html"><span class="num">1.1</span><span>Home: Two Models, One Store</span></a></li><li><a href="request-journey.html"><span class="num">1.2</span><span>Anatomy of One Checkout Request</span></a></li></ol></li><li class="topic open" data-topic="threads"><div class="topic-row"><a href="platform-threads.html" aria-current="true"><span class="num">2</span><span>Request &amp; I/O Threading</span></a><button type="button" class="twist" aria-expanded="true" aria-controls="lessons-threads" aria-label="Hide lessons in Request &amp; I/O Threading"></button></div><ol class="lessons" id="lessons-threads"><li><a href="platform-threads.html"><span class="num">2.1</span><span>Servlet Thread-Per-Request (Tomcat Pool)</span></a></li><li><a href="virtual-threads.html"><span class="num">2.2</span><span>Java 21 Virtual Threads (Project Loom)</span></a></li><li><a href="db-connection-pools.html" aria-current="page"><span class="num">2.3</span><span>HikariCP &amp; Database Connection Sizing</span></a></li></ol></li><li class="topic" data-topic="concurrency"><div class="topic-row"><a href="async-executors.html"><span class="num">3</span><span>Async &amp; Checkout Concurrency</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-concurrency" aria-label="Show lessons in Async &amp; Checkout Concurrency"></button></div><ol class="lessons" id="lessons-concurrency"><li><a href="async-executors.html"><span class="num">3.1</span><span>Bounded Executors, Bulkheads &amp; Kafka Consumers</span></a></li><li><a href="inventory-locking.html"><span class="num">3.2</span><span>Preventing Oversell: Optimistic, Pessimistic &amp; Atomic SQL</span></a></li><li><a href="context-and-outbox.html"><span class="num">3.3</span><span>ThreadContext, SecurityContext &amp; Transactional Outbox</span></a></li></ol></li><li class="topic" data-topic="dfd"><div class="topic-row"><a href="assets-and-actors.html"><span class="num">4</span><span>Threat Model Foundations</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-dfd" aria-label="Show lessons in Threat Model Foundations"></button></div><ol class="lessons" id="lessons-dfd"><li><a href="assets-and-actors.html"><span class="num">4.1</span><span>Assets, Threat Actors &amp; Security Goals</span></a></li><li><a href="dfd-trust-boundaries.html"><span class="num">4.2</span><span>Data Flow Diagram (DFD) &amp; Trust Boundaries</span></a></li><li><a href="stride-matrix.html"><span class="num">4.3</span><span>Applying STRIDE to Every E-Commerce Flow</span></a></li></ol></li><li class="topic" data-topic="attacks"><div class="topic-row"><a href="auth-and-session-threats.html"><span class="num">5</span><span>Java &amp; E-Commerce Attacks</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-attacks" aria-label="Show lessons in Java &amp; E-Commerce Attacks"></button></div><ol class="lessons" id="lessons-attacks"><li><a href="auth-and-session-threats.html"><span class="num">5.1</span><span>Authentication, JWT/Session &amp; IDOR Threats</span></a></li><li><a href="checkout-and-payment-threats.html"><span class="num">5.2</span><span>Price Tampering, TOCTOU Double-Spend &amp; Webhook Spoofing</span></a></li><li><a href="java-jvm-vulns.html"><span class="num">5.3</span><span>Java-Specific Threats: Deserialization, Injection &amp; SSRF</span></a></li></ol></li><li class="topic" data-topic="hardening"><div class="topic-row"><a href="dos-and-thread-starvation.html"><span class="num">6</span><span>Threads × Threats Hardening</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-hardening" aria-label="Show lessons in Threads × Threats Hardening"></button></div><ol class="lessons" id="lessons-hardening"><li><a href="dos-and-thread-starvation.html"><span class="num">6.1</span><span>Thread Starvation, Slowloris &amp; Resource Exhaustion DoS</span></a></li><li><a href="observability-and-incident.html"><span class="num">6.2</span><span>JVM Thread Dumps, Security Audit Logs &amp; Runbook</span></a></li></ol></li><li class="topic" data-topic="glossary"><div class="topic-row"><a href="glossary.html"><span class="num">7</span><span>Glossary</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-glossary" aria-label="Show lessons in Glossary"></button></div><ol class="lessons" id="lessons-glossary"><li><a href="glossary.html"><span class="num">7.1</span><span>Glossary</span></a></li></ol></li></ol><p class="note">Running system: CartCraft (Java 21 · Spring Boot 3.3 · PostgreSQL 16 · Redis 7 · Kafka · Stripe).</p></nav>
+<main id="content">
+<div class="card">
+<article class="lesson">
+<p class="eyebrow">Request &amp; I/O Threading · Lesson 2.3 · 3 of 3</p>
+<h1>HikariCP &amp; Database Connection Sizing</h1>
+<p class="point"><strong>Point of this page.</strong> Enabling 10,000 virtual threads does not mean PostgreSQL wants 10,000 connections—database pools stay small (10–30 per pod) so PostgreSQL cores execute SQL instead of thrashing OS locks.</p>
+<p>The #1 production outage after turning on Java 21 virtual threads is raising <code>spring.datasource.hikari.maximum-pool-size</code> to <code>500</code> "to match concurrency." Every PostgreSQL connection is a heavyweight OS process on the database server (~10 MiB RAM plus shared-memory spinlocks). Above a few dozen active queries on an 8-core DB host, throughput <em>drops</em> due to context switching and buffer-lock contention.</p>
+<p>The HikariCP / PostgreSQL sizing rule from benchmark testing is:</p>
+<p><code>connections = (db_core_count × 2) + effective_spindle_count</code> (on NVMe SSD, roughly <strong>16 to 25 connections per pod</strong> across our 2 pods).</p>
+
+<figure class="chart-block wide">
+  <h3>Funneling 2,000 Virtual Threads Safely Through 20 HikariCP Connections</h3>
+  <svg class="diagram" viewBox="0 0 900 185" role="img" aria-label="2000 virtual threads sharing 20 HikariCP connections into PostgreSQL">
+    <rect class="dbox" x="16" y="34" width="220" height="118" rx="9"/>
+    <text class="dtitle" x="126" y="64" text-anchor="middle">2,000 Virtual Threads</text>
+    <text class="dsub" x="126" y="86" text-anchor="middle">1,980 parked on Stripe</text>
+    <text class="dsub" x="126" y="106" text-anchor="middle">or Redis / JSON work</text>
+    <text class="tgood" x="126" y="130" text-anchor="middle">Only ~20 need SQL right now!</text>
+
+    <line class="darrow" x1="236" y1="93" x2="286" y2="93"/>
+    <polygon class="dhead" points="294,93 286,88 286,98"/>
+
+    <rect class="dbox warn" x="296" y="34" width="276" height="118" rx="9"/>
+    <text class="dtitle" x="434" y="64" text-anchor="middle">HikariCP Pool (max = 20)</text>
+    <text class="dsub" x="434" y="86" text-anchor="middle">connection-timeout: 1500 ms</text>
+    <text class="dsub" x="434" y="106" text-anchor="middle">Waiters unmount cleanly on LockSupport</text>
+    <text class="twarn" x="434" y="130" text-anchor="middle">Acts as natural DB bulkhead</text>
+
+    <line class="darrow" x1="572" y1="93" x2="622" y2="93"/>
+    <polygon class="dhead" points="630,93 622,88 622,98"/>
+
+    <rect class="dbox good" x="632" y="34" width="250" height="118" rx="9"/>
+    <text class="dtitle" x="757" y="64" text-anchor="middle">PostgreSQL 16 (8 vCPU)</text>
+    <text class="dsub" x="757" y="86" text-anchor="middle">2 pods × 20 = 40 total conns</text>
+    <text class="dsub" x="757" y="106" text-anchor="middle">60 spare for migrations/admin</text>
+    <text class="tgood" x="757" y="130" text-anchor="middle">~5,000 8ms SQL tx/sec</text>
+  </svg>
+  <div class="legend">
+    <span><i style="background:var(--accent)"></i>Concurrent Request Flow</span>
+    <span><i style="background:var(--yellow)"></i>HikariCP Queue / Bulkhead</span>
+    <span><i style="background:var(--green)"></i>Optimal DB Core Utilization</span>
+  </div>
+</figure>
+
+<div class="widget wide" data-widget="hikari-calc">
+  <h3>Interactive Calculator: Cluster-Wide HikariCP Pool Sizing</h3>
+  <div class="widget-controls">
+    <label><span>PostgreSQL vCPUs: <b data-out="cores-v">8 vCPU</b></span><input type="range" data-in="cores" min="2" max="32" step="2" value="8"></label>
+    <label><span>Spring Boot App Pods: <b data-out="pods-v">2 pods</b></span><input type="range" data-in="pods" min="1" max="12" value="2"></label>
+    <label><span>PostgreSQL max_connections: <b data-out="dbmax-v">100 max_connections</b></span><input type="range" data-in="dbmax" min="50" max="400" step="25" value="100"></label>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><span class="k-label">DB Core Formula</span><span class="k-val" data-out="formula">17 conns/pod</span></div>
+    <div class="kpi"><span class="k-label">Safe Hikari Max / Pod</span><span class="k-val good" data-out="recommended">20 conns/pod</span></div>
+    <div class="kpi"><span class="k-label">Cluster Total Used</span><span class="k-val good" data-out="cluster-total">40 / 100</span></div>
+    <div class="kpi"><span class="k-label">8 ms SQL Throughput</span><span class="k-val good" data-out="db-rps">5,000 tx/s</span></div>
+  </div>
+  <p class="widget-note" data-out="note"></p>
+</div>
+
+<h2>Worked Example: Production HikariCP + OS-View Disabling</h2>
+<p>Spring Boot enables <code>spring.jpa.open-in-view=true</code> by default, which keeps the JDBC connection checked out while Jackson renders JSON! Always turn it <code>false</code> in e-commerce services so the connection returns to HikariCP the microsecond your repository/service transaction commits.</p>
+
+<pre><code>spring:
+  jpa:
+    open-in-view: false   # CRITICAL: release JDBC connection before JSON serialization!
+  datasource:
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 20    # Fixed-size pool avoids connection-creation spikes during flash sales
+      connection-timeout: 1500
+      leak-detection-threshold: 5000
+      data-source-properties:
+        socketTimeout: 3  # Kill runaway SQL queries at 3 seconds</code></pre>
+<div class="next"><a rel="prev" href="virtual-threads.html">← 2.2 Java 21 Virtual Threads (Project Loom)</a><a rel="next" href="async-executors.html">3.1 Bounded Executors, Bulkheads &amp; Kafka Consumers →</a></div>
+</article>
+</div>
+</main>
+</div>
+<script src="assets/lesson.js"></script>
+</body>
+</html>

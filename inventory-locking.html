@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="navy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preventing Oversell: Optimistic, Pessimistic &amp; Atomic SQL · Java E-Commerce Models</title>
+<script>(function(){try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get("theme")||localStorage.getItem("java-ecom-course-theme")||"navy";r.setAttribute("data-theme",t==="white"?"white":"navy");var z=parseFloat(p.get("zoom")||localStorage.getItem("java-ecom-course-zoom"));if(z>=0.5&&z<=2)r.style.zoom=String(z)}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/lesson.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to lesson</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show topics">☰ Topics</button>
+  <a class="course" href="index.html">Java E-Commerce Models</a>
+  <span class="sep">/</span>
+  <p class="page-title">Preventing Oversell: Optimistic, Pessimistic &amp; Atomic SQL</p>
+  <div class="zoom-switch" role="group" aria-label="Zoom. This percentage stays on every lesson.">
+    <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+    <button type="button" class="zoom-pct" data-zoom="reset" aria-label="Reset zoom to 100%">100%</button>
+    <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+  </div>
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button type="button" data-theme="navy" aria-pressed="true">Navy</button>
+    <button type="button" data-theme="white" aria-pressed="false">White</button>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="side-search"><input type="search" placeholder="Search lessons  ( / )" aria-label="Search lessons" autocomplete="off"></div><p class="search-empty" hidden>No lesson title matches.</p><h2>Topics</h2><ol class="topics"><li class="topic" data-topic="start"><div class="topic-row"><a href="index.html"><span class="num">1</span><span>Start &amp; Architecture</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-start" aria-label="Show lessons in Start &amp; Architecture"></button></div><ol class="lessons" id="lessons-start"><li><a href="index.html"><span class="num">1.1</span><span>Home: Two Models, One Store</span></a></li><li><a href="request-journey.html"><span class="num">1.2</span><span>Anatomy of One Checkout Request</span></a></li></ol></li><li class="topic" data-topic="threads"><div class="topic-row"><a href="platform-threads.html"><span class="num">2</span><span>Request &amp; I/O Threading</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-threads" aria-label="Show lessons in Request &amp; I/O Threading"></button></div><ol class="lessons" id="lessons-threads"><li><a href="platform-threads.html"><span class="num">2.1</span><span>Servlet Thread-Per-Request (Tomcat Pool)</span></a></li><li><a href="virtual-threads.html"><span class="num">2.2</span><span>Java 21 Virtual Threads (Project Loom)</span></a></li><li><a href="db-connection-pools.html"><span class="num">2.3</span><span>HikariCP &amp; Database Connection Sizing</span></a></li></ol></li><li class="topic open" data-topic="concurrency"><div class="topic-row"><a href="async-executors.html" aria-current="true"><span class="num">3</span><span>Async &amp; Checkout Concurrency</span></a><button type="button" class="twist" aria-expanded="true" aria-controls="lessons-concurrency" aria-label="Hide lessons in Async &amp; Checkout Concurrency"></button></div><ol class="lessons" id="lessons-concurrency"><li><a href="async-executors.html"><span class="num">3.1</span><span>Bounded Executors, Bulkheads &amp; Kafka Consumers</span></a></li><li><a href="inventory-locking.html" aria-current="page"><span class="num">3.2</span><span>Preventing Oversell: Optimistic, Pessimistic &amp; Atomic SQL</span></a></li><li><a href="context-and-outbox.html"><span class="num">3.3</span><span>ThreadContext, SecurityContext &amp; Transactional Outbox</span></a></li></ol></li><li class="topic" data-topic="dfd"><div class="topic-row"><a href="assets-and-actors.html"><span class="num">4</span><span>Threat Model Foundations</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-dfd" aria-label="Show lessons in Threat Model Foundations"></button></div><ol class="lessons" id="lessons-dfd"><li><a href="assets-and-actors.html"><span class="num">4.1</span><span>Assets, Threat Actors &amp; Security Goals</span></a></li><li><a href="dfd-trust-boundaries.html"><span class="num">4.2</span><span>Data Flow Diagram (DFD) &amp; Trust Boundaries</span></a></li><li><a href="stride-matrix.html"><span class="num">4.3</span><span>Applying STRIDE to Every E-Commerce Flow</span></a></li></ol></li><li class="topic" data-topic="attacks"><div class="topic-row"><a href="auth-and-session-threats.html"><span class="num">5</span><span>Java &amp; E-Commerce Attacks</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-attacks" aria-label="Show lessons in Java &amp; E-Commerce Attacks"></button></div><ol class="lessons" id="lessons-attacks"><li><a href="auth-and-session-threats.html"><span class="num">5.1</span><span>Authentication, JWT/Session &amp; IDOR Threats</span></a></li><li><a href="checkout-and-payment-threats.html"><span class="num">5.2</span><span>Price Tampering, TOCTOU Double-Spend &amp; Webhook Spoofing</span></a></li><li><a href="java-jvm-vulns.html"><span class="num">5.3</span><span>Java-Specific Threats: Deserialization, Injection &amp; SSRF</span></a></li></ol></li><li class="topic" data-topic="hardening"><div class="topic-row"><a href="dos-and-thread-starvation.html"><span class="num">6</span><span>Threads × Threats Hardening</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-hardening" aria-label="Show lessons in Threads × Threats Hardening"></button></div><ol class="lessons" id="lessons-hardening"><li><a href="dos-and-thread-starvation.html"><span class="num">6.1</span><span>Thread Starvation, Slowloris &amp; Resource Exhaustion DoS</span></a></li><li><a href="observability-and-incident.html"><span class="num">6.2</span><span>JVM Thread Dumps, Security Audit Logs &amp; Runbook</span></a></li></ol></li><li class="topic" data-topic="glossary"><div class="topic-row"><a href="glossary.html"><span class="num">7</span><span>Glossary</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-glossary" aria-label="Show lessons in Glossary"></button></div><ol class="lessons" id="lessons-glossary"><li><a href="glossary.html"><span class="num">7.1</span><span>Glossary</span></a></li></ol></li></ol><p class="note">Running system: CartCraft (Java 21 · Spring Boot 3.3 · PostgreSQL 16 · Redis 7 · Kafka · Stripe).</p></nav>
+<main id="content">
+<div class="card">
+<article class="lesson">
+<p class="eyebrow">Async &amp; Checkout Concurrency · Lesson 3.2 · 2 of 3</p>
+<h1>Preventing Oversell: Optimistic, Pessimistic &amp; Atomic SQL</h1>
+<p class="point"><strong>Point of this page.</strong> Java synchronized or ReentrantLock only locks inside one JVM pod—preventing inventory oversell across multiple pods requires atomic database row updates or pessimistic row locks.</p>
+<p>CartCraft runs <strong>2 pods</strong> and launches a flash sale: <code>50</code> units of <code>SKU-NVME-4TB</code> with <code>500</code> buyers clicking <strong>Buy Now</strong> in the same second. If a developer writes <code>if (item.getQty() &gt; 0) { item.setQty(item.getQty() - 1); repo.save(item); }</code> under PostgreSQL's default <code>READ COMMITTED</code> isolation, dozens of threads on both pods read <code>qty = 50</code> simultaneously and overwrite each other—selling 80+ drives when only 50 exist.</p>
+<p>Even worse, putting <code>synchronized</code> on <code>InventoryService</code> fails completely because Pod 1 and Pod 2 have separate JVM heaps!</p>
+
+<figure class="chart-block wide">
+  <h3>Lost-Update Race Condition vs. Single-Statement Atomic SQL</h3>
+  <svg class="diagram" viewBox="0 0 900 210" role="img" aria-label="Comparison of naive read-modify-write oversell versus atomic SQL guarded update">
+    <rect class="dbox bad" x="16" y="20" width="420" height="172" rx="10"/>
+    <text class="tbad" x="226" y="46" text-anchor="middle">Broken: Read-Modify-Write in Java</text>
+    <text class="dcode" x="34" y="76">T1 (Pod 1): SELECT qty FROM stock → sees 1</text>
+    <text class="dcode" x="34" y="100">T2 (Pod 2): SELECT qty FROM stock → sees 1</text>
+    <text class="dcode" x="34" y="124">T1 (Pod 1): UPDATE stock SET qty = 0</text>
+    <text class="dcode" x="34" y="148">T2 (Pod 2): UPDATE stock SET qty = 0</text>
+    <text class="tbad" x="226" y="176" text-anchor="middle">Result: 2 orders shipped, only 1 drive existed!</text>
+
+    <rect class="dbox good" x="464" y="20" width="420" height="172" rx="10"/>
+    <text class="tgood" x="674" y="46" text-anchor="middle">Safe &amp; Fast: Guarded Atomic SQL</text>
+    <text class="dcode" x="482" y="76">UPDATE inventory SET qty = qty - 1</text>
+    <text class="dcode" x="482" y="98">WHERE sku = 'SKU-NVME-4TB' AND qty &gt;= 1;</text>
+    <text class="dsub" x="674" y="126" text-anchor="middle">PostgreSQL acquires row lock, re-evaluates WHERE</text>
+    <text class="dcode" x="482" y="150">T1 → rowsUpdated = 1 (Reserved!) · T2 → 0 (Sold Out)</text>
+    <text class="tgood" x="674" y="176" text-anchor="middle">Result: Zero oversell, zero retry storm, 1 round-trip</text>
+  </svg>
+  <div class="legend">
+    <span><i style="background:var(--red)"></i>TOCTOU Race Condition (Lost Update)</span>
+    <span><i style="background:var(--green)"></i>Database-Serialized Atomic Update</span>
+  </div>
+</figure>
+
+<div class="widget wide" data-widget="inventory-race">
+  <h3>Interactive Flash-Sale Simulator: 500 Concurrent Buyers vs. 50 Units in Stock</h3>
+  <div class="chips" role="group" aria-label="Concurrency control strategy">
+    <button type="button" data-mode="naive" aria-pressed="true">1. Naive Read-Then-Save</button>
+    <button type="button" data-mode="optimistic" aria-pressed="false">2. JPA @Version Optimistic</button>
+    <button type="button" data-mode="pessimistic" aria-pressed="false">3. SELECT FOR UPDATE</button>
+    <button type="button" data-mode="atomic" aria-pressed="false">4. Guarded Atomic UPDATE</button>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><span class="k-label">Orders Accepted</span><span class="k-val" data-out="sold"></span></div>
+    <div class="kpi"><span class="k-label">Final DB Stock</span><span class="k-val" data-out="finalQty"></span></div>
+    <div class="kpi"><span class="k-label">Retry / Lock Cost</span><span class="k-val" data-out="retries"></span></div>
+    <div class="kpi"><span class="k-label">Checkout DB Latency</span><span class="k-val" data-out="lat"></span></div>
+  </div>
+  <p class="widget-note" data-out="note"></p>
+</div>
+
+<h2>Worked Example: Guarded Atomic SQL + Multi-SKU Deadlock Prevention</h2>
+<p>When a cart contains multiple SKUs (for example <code>SKU-CABLE</code> and <code>SKU-NVME-4TB</code>), two threads locking SKUs in opposite order will <strong>deadlock</strong> PostgreSQL. Always sort cart line items by <code>sku ASC</code> before reserving!</p>
+
+<pre><code>public interface InventoryRepository extends JpaRepository&lt;InventoryItem, String&gt; {
+
+    @Modifying
+    @Query("""
+        UPDATE InventoryItem i
+           SET i.availableQty = i.availableQty - :qty,
+               i.reservedQty  = i.reservedQty  + :qty
+         WHERE i.sku = :sku
+           AND i.availableQty &gt;= :qty
+        """)
+    int tryReserve(@Param("sku") String sku, @Param("qty") int qty);
+}
+
+@Transactional
+public void reserveCartItems(List&lt;CartLine&gt; lines) {
+    // Sort by SKU ascending so concurrent multi-item carts NEVER deadlock!
+    List&lt;CartLine&gt; sorted = lines.stream()
+        .sorted(Comparator.comparing(CartLine::sku))
+        .toList();
+
+    for (CartLine line : sorted) {
+        int updated = inventoryRepo.tryReserve(line.sku(), line.qty());
+        if (updated == 0) {
+            throw new OutOfStockException(line.sku()); // rolls back earlier SKUs cleanly
+        }
+    }
+}</code></pre>
+<div class="next"><a rel="prev" href="async-executors.html">← 3.1 Bounded Executors, Bulkheads &amp; Kafka Consumers</a><a rel="next" href="context-and-outbox.html">3.3 ThreadContext, SecurityContext &amp; Transactional Outbox →</a></div>
+</article>
+</div>
+</main>
+</div>
+<script src="assets/lesson.js"></script>
+</body>
+</html>

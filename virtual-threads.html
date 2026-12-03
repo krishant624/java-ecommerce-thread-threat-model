@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="navy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java 21 Virtual Threads (Project Loom) · Java E-Commerce Models</title>
+<script>(function(){try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get("theme")||localStorage.getItem("java-ecom-course-theme")||"navy";r.setAttribute("data-theme",t==="white"?"white":"navy");var z=parseFloat(p.get("zoom")||localStorage.getItem("java-ecom-course-zoom"));if(z>=0.5&&z<=2)r.style.zoom=String(z)}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/lesson.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to lesson</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show topics">☰ Topics</button>
+  <a class="course" href="index.html">Java E-Commerce Models</a>
+  <span class="sep">/</span>
+  <p class="page-title">Java 21 Virtual Threads (Project Loom)</p>
+  <div class="zoom-switch" role="group" aria-label="Zoom. This percentage stays on every lesson.">
+    <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+    <button type="button" class="zoom-pct" data-zoom="reset" aria-label="Reset zoom to 100%">100%</button>
+    <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+  </div>
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button type="button" data-theme="navy" aria-pressed="true">Navy</button>
+    <button type="button" data-theme="white" aria-pressed="false">White</button>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="side-search"><input type="search" placeholder="Search lessons  ( / )" aria-label="Search lessons" autocomplete="off"></div><p class="search-empty" hidden>No lesson title matches.</p><h2>Topics</h2><ol class="topics"><li class="topic" data-topic="start"><div class="topic-row"><a href="index.html"><span class="num">1</span><span>Start &amp; Architecture</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-start" aria-label="Show lessons in Start &amp; Architecture"></button></div><ol class="lessons" id="lessons-start"><li><a href="index.html"><span class="num">1.1</span><span>Home: Two Models, One Store</span></a></li><li><a href="request-journey.html"><span class="num">1.2</span><span>Anatomy of One Checkout Request</span></a></li></ol></li><li class="topic open" data-topic="threads"><div class="topic-row"><a href="platform-threads.html" aria-current="true"><span class="num">2</span><span>Request &amp; I/O Threading</span></a><button type="button" class="twist" aria-expanded="true" aria-controls="lessons-threads" aria-label="Hide lessons in Request &amp; I/O Threading"></button></div><ol class="lessons" id="lessons-threads"><li><a href="platform-threads.html"><span class="num">2.1</span><span>Servlet Thread-Per-Request (Tomcat Pool)</span></a></li><li><a href="virtual-threads.html" aria-current="page"><span class="num">2.2</span><span>Java 21 Virtual Threads (Project Loom)</span></a></li><li><a href="db-connection-pools.html"><span class="num">2.3</span><span>HikariCP &amp; Database Connection Sizing</span></a></li></ol></li><li class="topic" data-topic="concurrency"><div class="topic-row"><a href="async-executors.html"><span class="num">3</span><span>Async &amp; Checkout Concurrency</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-concurrency" aria-label="Show lessons in Async &amp; Checkout Concurrency"></button></div><ol class="lessons" id="lessons-concurrency"><li><a href="async-executors.html"><span class="num">3.1</span><span>Bounded Executors, Bulkheads &amp; Kafka Consumers</span></a></li><li><a href="inventory-locking.html"><span class="num">3.2</span><span>Preventing Oversell: Optimistic, Pessimistic &amp; Atomic SQL</span></a></li><li><a href="context-and-outbox.html"><span class="num">3.3</span><span>ThreadContext, SecurityContext &amp; Transactional Outbox</span></a></li></ol></li><li class="topic" data-topic="dfd"><div class="topic-row"><a href="assets-and-actors.html"><span class="num">4</span><span>Threat Model Foundations</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-dfd" aria-label="Show lessons in Threat Model Foundations"></button></div><ol class="lessons" id="lessons-dfd"><li><a href="assets-and-actors.html"><span class="num">4.1</span><span>Assets, Threat Actors &amp; Security Goals</span></a></li><li><a href="dfd-trust-boundaries.html"><span class="num">4.2</span><span>Data Flow Diagram (DFD) &amp; Trust Boundaries</span></a></li><li><a href="stride-matrix.html"><span class="num">4.3</span><span>Applying STRIDE to Every E-Commerce Flow</span></a></li></ol></li><li class="topic" data-topic="attacks"><div class="topic-row"><a href="auth-and-session-threats.html"><span class="num">5</span><span>Java &amp; E-Commerce Attacks</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-attacks" aria-label="Show lessons in Java &amp; E-Commerce Attacks"></button></div><ol class="lessons" id="lessons-attacks"><li><a href="auth-and-session-threats.html"><span class="num">5.1</span><span>Authentication, JWT/Session &amp; IDOR Threats</span></a></li><li><a href="checkout-and-payment-threats.html"><span class="num">5.2</span><span>Price Tampering, TOCTOU Double-Spend &amp; Webhook Spoofing</span></a></li><li><a href="java-jvm-vulns.html"><span class="num">5.3</span><span>Java-Specific Threats: Deserialization, Injection &amp; SSRF</span></a></li></ol></li><li class="topic" data-topic="hardening"><div class="topic-row"><a href="dos-and-thread-starvation.html"><span class="num">6</span><span>Threads × Threats Hardening</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-hardening" aria-label="Show lessons in Threads × Threats Hardening"></button></div><ol class="lessons" id="lessons-hardening"><li><a href="dos-and-thread-starvation.html"><span class="num">6.1</span><span>Thread Starvation, Slowloris &amp; Resource Exhaustion DoS</span></a></li><li><a href="observability-and-incident.html"><span class="num">6.2</span><span>JVM Thread Dumps, Security Audit Logs &amp; Runbook</span></a></li></ol></li><li class="topic" data-topic="glossary"><div class="topic-row"><a href="glossary.html"><span class="num">7</span><span>Glossary</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-glossary" aria-label="Show lessons in Glossary"></button></div><ol class="lessons" id="lessons-glossary"><li><a href="glossary.html"><span class="num">7.1</span><span>Glossary</span></a></li></ol></li></ol><p class="note">Running system: CartCraft (Java 21 · Spring Boot 3.3 · PostgreSQL 16 · Redis 7 · Kafka · Stripe).</p></nav>
+<main id="content">
+<div class="card">
+<article class="lesson">
+<p class="eyebrow">Request &amp; I/O Threading · Lesson 2.2 · 2 of 3</p>
+<h1>Java 21 Virtual Threads (Project Loom)</h1>
+<p class="point"><strong>Point of this page.</strong> Virtual threads decouple imperative thread-per-request Java code from scarce OS threads by unmounting from the CPU carrier thread whenever socket or JDBC I/O blocks.</p>
+<p>Before Java 21, scaling past 200 blocking threads meant either wasting gigabytes of stack RAM or rewriting the entire store in reactive WebFlux (<code>Mono</code>/<code>Flux</code>). <strong>Virtual threads</strong> (JEP 444) give CartCraft reactive scalability while keeping readable, step-by-step imperative code and clear stack traces.</p>
+<p>The JVM creates a small pool of OS <strong>carrier threads</strong> (<code>ForkJoinPool</code> sized to CPU cores—<code>4</code> carriers on our <code>4-vCPU</code> pod). Each incoming HTTP request gets a fresh virtual thread costing only a few kilobytes on the Java heap. The moment that virtual thread calls <code>stripeClient.authorize()</code> or <code>jdbcTemplate.query()</code>, the JVM copies its stack frames to the heap (<strong>unmounts</strong> it) and immediately runs another shopper's request on the same carrier thread.</p>
+
+<figure class="chart-block wide">
+  <h3>Mount, Unmount, and the synchronized Pinning Trap</h3>
+  <svg class="diagram" viewBox="0 0 900 220" role="img" aria-label="Virtual threads mounting and unmounting on 4 carrier threads versus pinning">
+    <rect class="dbox good" x="18" y="24" width="415" height="172" rx="10"/>
+    <text class="tgood" x="225" y="48" text-anchor="middle">Normal: Unmounts on Blocking I/O</text>
+    <rect class="dpanel fillaccent" x="38" y="64" width="375" height="32" rx="6"/>
+    <text class="dcode" x="225" y="85" text-anchor="middle">Carrier-1 (OS Thread) ← runs VT #1042 (2 ms CPU)</text>
+    <text class="dsub" x="225" y="118" text-anchor="middle">VT #1042 hits Stripe socket read → unmounts to Heap (~3 KiB)</text>
+    <rect class="dpanel fillgood" x="38" y="134" width="375" height="44" rx="6"/>
+    <text class="dcode" x="225" y="160" text-anchor="middle">Carrier-1 is FREE → immediately mounts VT #1043!</text>
+
+    <rect class="dbox bad" x="466" y="24" width="415" height="172" rx="10"/>
+    <text class="tbad" x="673" y="48" text-anchor="middle">Pinning Bug: Blocking Inside synchronized</text>
+    <rect class="dpanel fillbad" x="486" y="64" width="375" height="32" rx="6"/>
+    <text class="dcode" x="673" y="85" text-anchor="middle">synchronized(lock) { stripeClient.call(); }</text>
+    <text class="dsub" x="673" y="118" text-anchor="middle">Native monitor frame on OS stack prevents unmounting</text>
+    <rect class="dpanel fillbad" x="486" y="134" width="375" height="44" rx="6"/>
+    <text class="tbad" x="673" y="160" text-anchor="middle">Carrier-1 is PINNED &amp; idle for all 280 ms!</text>
+  </svg>
+  <div class="legend">
+    <span><i style="background:var(--green)"></i>Healthy Carrier Reuse</span>
+    <span><i style="background:var(--accent)"></i>Active Mounted Virtual Thread</span>
+    <span><i style="background:var(--red)"></i>Pinned Carrier Thread (Starvation Risk)</span>
+  </div>
+</figure>
+
+<div class="widget wide" data-widget="vt-compare">
+  <h3>Interactive Simulator: Platform Threads vs. Java 21 Virtual Threads (4-vCPU Pod)</h3>
+  <div class="widget-controls">
+    <label><span>Concurrent In-Flight Requests: <b data-out="conc-v">2,000 in-flight requests</b></span><input type="range" data-in="conc" min="100" max="5000" step="100" value="2000"></label>
+    <label><span>Blocking I/O Inside synchronized?</span>
+      <select data-in="pinned">
+        <option value="no">No — ReentrantLock / lock-free I/O (Unmounts cleanly)</option>
+        <option value="yes">Yes — Legacy synchronized around I/O (Pins carriers!)</option>
+      </select>
+    </label>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><span class="k-label">Platform Thread Stack RAM</span><span class="k-val bad" data-out="plat-ram">2,000 MiB</span></div>
+    <div class="kpi"><span class="k-label">Virtual Thread Heap Cost</span><span class="k-val good" data-out="virt-ram">8 MiB</span></div>
+    <div class="kpi"><span class="k-label">Carrier Pool State</span><span class="k-val good" data-out="carriers">4 Carriers</span></div>
+    <div class="kpi"><span class="k-label">Effective Checkout Throughput</span><span class="k-val good" data-out="throughput">2,000 req/s</span></div>
+  </div>
+  <p class="widget-note" data-out="note"></p>
+</div>
+
+<h2>Worked Example: Enabling Virtual Threads &amp; Replacing synchronized</h2>
+<p>Spring Boot 3.2+ switches Tomcat and <code>@Async</code> to virtual threads with one property. On Java 21, audit libraries (like older JDBC drivers or custom caches) with <code>-Djdk.tracePinnedThreads=short</code> and replace <code>synchronized</code> around I/O with <code>ReentrantLock</code> (note: Java 24 JEP 491 also removes most <code>synchronized</code> pinning, but <code>ReentrantLock</code> with timeouts remains best practice).</p>
+
+<pre><code># application.yml
+spring:
+  threads:
+    virtual:
+      enabled: true</code></pre>
+
+<pre><code>// BAD on Java 21: pins carrier thread if refreshToken() makes an HTTPS call
+public synchronized OAuthToken getGatewayToken() { ... }
+
+// GOOD: virtual thread unmounts cleanly while waiting on lock or HTTPS I/O
+private final ReentrantLock tokenLock = new ReentrantLock();
+
+public OAuthToken getGatewayToken() {
+    tokenLock.lock();
+    try {
+        if (cached == null || cached.isExpired()) {
+            cached = stripeAuthClient.fetchToken(); // unmounts carrier cleanly!
+        }
+        return cached;
+    } finally {
+        tokenLock.unlock();
+    }
+}</code></pre>
+
+<div class="callout mistake">
+  <span class="label">Mistake</span>
+  Pooling virtual threads! Never create a fixed pool of 200 virtual threads—virtual threads are disposable (create one per task) and rate-limit downstream calls with a <code>Semaphore</code> or connection pool instead.
+</div>
+<div class="next"><a rel="prev" href="platform-threads.html">← 2.1 Servlet Thread-Per-Request (Tomcat Pool)</a><a rel="next" href="db-connection-pools.html">2.3 HikariCP &amp; Database Connection Sizing →</a></div>
+</article>
+</div>
+</main>
+</div>
+<script src="assets/lesson.js"></script>
+</body>
+</html>

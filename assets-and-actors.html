@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="navy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assets, Threat Actors &amp; Security Goals · Java E-Commerce Models</title>
+<script>(function(){try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get("theme")||localStorage.getItem("java-ecom-course-theme")||"navy";r.setAttribute("data-theme",t==="white"?"white":"navy");var z=parseFloat(p.get("zoom")||localStorage.getItem("java-ecom-course-zoom"));if(z>=0.5&&z<=2)r.style.zoom=String(z)}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/lesson.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to lesson</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show topics">☰ Topics</button>
+  <a class="course" href="index.html">Java E-Commerce Models</a>
+  <span class="sep">/</span>
+  <p class="page-title">Assets, Threat Actors &amp; Security Goals</p>
+  <div class="zoom-switch" role="group" aria-label="Zoom. This percentage stays on every lesson.">
+    <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+    <button type="button" class="zoom-pct" data-zoom="reset" aria-label="Reset zoom to 100%">100%</button>
+    <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+  </div>
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button type="button" data-theme="navy" aria-pressed="true">Navy</button>
+    <button type="button" data-theme="white" aria-pressed="false">White</button>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="side-search"><input type="search" placeholder="Search lessons  ( / )" aria-label="Search lessons" autocomplete="off"></div><p class="search-empty" hidden>No lesson title matches.</p><h2>Topics</h2><ol class="topics"><li class="topic" data-topic="start"><div class="topic-row"><a href="index.html"><span class="num">1</span><span>Start &amp; Architecture</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-start" aria-label="Show lessons in Start &amp; Architecture"></button></div><ol class="lessons" id="lessons-start"><li><a href="index.html"><span class="num">1.1</span><span>Home: Two Models, One Store</span></a></li><li><a href="request-journey.html"><span class="num">1.2</span><span>Anatomy of One Checkout Request</span></a></li></ol></li><li class="topic" data-topic="threads"><div class="topic-row"><a href="platform-threads.html"><span class="num">2</span><span>Request &amp; I/O Threading</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-threads" aria-label="Show lessons in Request &amp; I/O Threading"></button></div><ol class="lessons" id="lessons-threads"><li><a href="platform-threads.html"><span class="num">2.1</span><span>Servlet Thread-Per-Request (Tomcat Pool)</span></a></li><li><a href="virtual-threads.html"><span class="num">2.2</span><span>Java 21 Virtual Threads (Project Loom)</span></a></li><li><a href="db-connection-pools.html"><span class="num">2.3</span><span>HikariCP &amp; Database Connection Sizing</span></a></li></ol></li><li class="topic" data-topic="concurrency"><div class="topic-row"><a href="async-executors.html"><span class="num">3</span><span>Async &amp; Checkout Concurrency</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-concurrency" aria-label="Show lessons in Async &amp; Checkout Concurrency"></button></div><ol class="lessons" id="lessons-concurrency"><li><a href="async-executors.html"><span class="num">3.1</span><span>Bounded Executors, Bulkheads &amp; Kafka Consumers</span></a></li><li><a href="inventory-locking.html"><span class="num">3.2</span><span>Preventing Oversell: Optimistic, Pessimistic &amp; Atomic SQL</span></a></li><li><a href="context-and-outbox.html"><span class="num">3.3</span><span>ThreadContext, SecurityContext &amp; Transactional Outbox</span></a></li></ol></li><li class="topic open" data-topic="dfd"><div class="topic-row"><a href="assets-and-actors.html" aria-current="true"><span class="num">4</span><span>Threat Model Foundations</span></a><button type="button" class="twist" aria-expanded="true" aria-controls="lessons-dfd" aria-label="Hide lessons in Threat Model Foundations"></button></div><ol class="lessons" id="lessons-dfd"><li><a href="assets-and-actors.html" aria-current="page"><span class="num">4.1</span><span>Assets, Threat Actors &amp; Security Goals</span></a></li><li><a href="dfd-trust-boundaries.html"><span class="num">4.2</span><span>Data Flow Diagram (DFD) &amp; Trust Boundaries</span></a></li><li><a href="stride-matrix.html"><span class="num">4.3</span><span>Applying STRIDE to Every E-Commerce Flow</span></a></li></ol></li><li class="topic" data-topic="attacks"><div class="topic-row"><a href="auth-and-session-threats.html"><span class="num">5</span><span>Java &amp; E-Commerce Attacks</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-attacks" aria-label="Show lessons in Java &amp; E-Commerce Attacks"></button></div><ol class="lessons" id="lessons-attacks"><li><a href="auth-and-session-threats.html"><span class="num">5.1</span><span>Authentication, JWT/Session &amp; IDOR Threats</span></a></li><li><a href="checkout-and-payment-threats.html"><span class="num">5.2</span><span>Price Tampering, TOCTOU Double-Spend &amp; Webhook Spoofing</span></a></li><li><a href="java-jvm-vulns.html"><span class="num">5.3</span><span>Java-Specific Threats: Deserialization, Injection &amp; SSRF</span></a></li></ol></li><li class="topic" data-topic="hardening"><div class="topic-row"><a href="dos-and-thread-starvation.html"><span class="num">6</span><span>Threads × Threats Hardening</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-hardening" aria-label="Show lessons in Threads × Threats Hardening"></button></div><ol class="lessons" id="lessons-hardening"><li><a href="dos-and-thread-starvation.html"><span class="num">6.1</span><span>Thread Starvation, Slowloris &amp; Resource Exhaustion DoS</span></a></li><li><a href="observability-and-incident.html"><span class="num">6.2</span><span>JVM Thread Dumps, Security Audit Logs &amp; Runbook</span></a></li></ol></li><li class="topic" data-topic="glossary"><div class="topic-row"><a href="glossary.html"><span class="num">7</span><span>Glossary</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-glossary" aria-label="Show lessons in Glossary"></button></div><ol class="lessons" id="lessons-glossary"><li><a href="glossary.html"><span class="num">7.1</span><span>Glossary</span></a></li></ol></li></ol><p class="note">Running system: CartCraft (Java 21 · Spring Boot 3.3 · PostgreSQL 16 · Redis 7 · Kafka · Stripe).</p></nav>
+<main id="content">
+<div class="card">
+<article class="lesson">
+<p class="eyebrow">Threat Model Foundations · Lesson 4.1 · 1 of 3</p>
+<h1>Assets, Threat Actors &amp; Security Goals</h1>
+<p class="point"><strong>Point of this page.</strong> A threat model starts by naming what an attacker wants to steal, alter, or halt in CartCraft, and who has the motive and access to try.</p>
+<p>Moving from concurrency to security, we ask four structured threat-modeling questions (Shostack's Four Questions): <strong>What are we working on? What can go wrong? What are we going to do about it? Did we do a good job?</strong></p>
+<p>First, list CartCraft's high-value <strong>assets</strong> and the security property each requires (Confidentiality, Integrity, Availability, plus Non-Repudiation):</p>
+
+<div class="table-wrap wide">
+  <table>
+    <thead><tr><th>Asset in CartCraft</th><th>Core Security Goal</th><th>Business Blast Radius if Breached</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Payment Tokens &amp; Card Flow</strong></td><td>Confidentiality &amp; Integrity</td><td>PCI-DSS scope violation, fraudulent refunds, stolen goods without payment.</td></tr>
+      <tr><td><strong>Order Price, Coupons &amp; Stock</strong></td><td>Integrity</td><td><code>$249</code> NVMe drives bought for <code>$0.01</code> or single-use coupons redeemed 50 times.</td></tr>
+      <tr><td><strong>Shopper PII &amp; Credentials</strong></td><td>Confidentiality</td><td>GDPR/CCPA fines, account takeover (ATO) via saved payment methods and shipping addresses.</td></tr>
+      <tr><td><strong>JWT Signing Keys &amp; DB Secrets</strong></td><td>Confidentiality &amp; Privilege</td><td>Full impersonation of any admin user or complete dump of PostgreSQL <code>orders</code> table.</td></tr>
+      <tr><td><strong>Checkout JVM &amp; DB Availability</strong></td><td>Availability</td><td><code>$62,000/min</code> lost gross merchandise value (GMV) during flash-sale downtime.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<figure class="chart-block wide">
+  <h3>Threat Actors Targeting a Java E-Commerce Store</h3>
+  <svg class="diagram" viewBox="0 0 900 185" role="img" aria-label="Four threat actor profiles mapped to CartCraft attack goals">
+    <rect class="dbox bad" x="16" y="24" width="204" height="136" rx="9"/>
+    <text class="tbad" x="118" y="52" text-anchor="middle">Botnet / Scalpers</text>
+    <text class="dsub" x="118" y="76" text-anchor="middle">Credential stuffing</text>
+    <text class="dsub" x="118" y="96" text-anchor="middle">Flash-sale stock hoarding</text>
+    <text class="dsub" x="118" y="116" text-anchor="middle">Carding (testing stolen PANs)</text>
+    <text class="twarn" x="118" y="142" text-anchor="middle">Entry: TB1 Public Edge</text>
+
+    <rect class="dbox bad" x="236" y="24" width="204" height="136" rx="9"/>
+    <text class="tbad" x="338" y="52" text-anchor="middle">Fraudulent Buyer</text>
+    <text class="dsub" x="338" y="76" text-anchor="middle">Authenticated valid account</text>
+    <text class="dsub" x="338" y="96" text-anchor="middle">Price/JSON tampering, IDOR</text>
+    <text class="dsub" x="338" y="116" text-anchor="middle">Parallel coupon race, chargebacks</text>
+    <text class="twarn" x="338" y="142" text-anchor="middle">Entry: TB2 Authenticated API</text>
+
+    <rect class="dbox warn" x="456" y="24" width="204" height="136" rx="9"/>
+    <text class="twarn" x="558" y="52" text-anchor="middle">Supply-Chain / RCE</text>
+    <text class="dsub" x="558" y="76" text-anchor="middle">Vulnerable Maven JARs</text>
+    <text class="dsub" x="558" y="96" text-anchor="middle">Deserialization / SpEL / SSRF</text>
+    <text class="dsub" x="558" y="116" text-anchor="middle">Steals IAM / DB env vars</text>
+    <text class="tbad" x="558" y="142" text-anchor="middle">Entry: Build / JVM Runtime</text>
+
+    <rect class="dbox cost" x="676" y="24" width="208" height="136" rx="9"/>
+    <text class="tcost" x="780" y="52" text-anchor="middle">Rogue Insider / Admin</text>
+    <text class="dsub" x="780" y="76" text-anchor="middle">Over-privileged support role</text>
+    <text class="dsub" x="780" y="96" text-anchor="middle">Bulk PII export, silent refunds</text>
+    <text class="dsub" x="780" y="116" text-anchor="middle">Deleting logs to hide tracks</text>
+    <text class="tcost" x="780" y="142" text-anchor="middle">Entry: Admin Portal / DB</text>
+  </svg>
+  <div class="legend">
+    <span><i style="background:var(--red)"></i>External Active Attackers</span>
+    <span><i style="background:var(--yellow)"></i>Dependency / Vulnerability Vector</span>
+    <span><i style="background:var(--orange)"></i>Privileged Internal Risk</span>
+  </div>
+</figure>
+
+<h2>Worked Example: Keeping Raw Card Data Out of the JVM (PCI Scope Reduction)</h2>
+<p>The best way to protect an asset is never to hold it in Java heap memory at all. CartCraft uses <strong>Stripe Elements / Hosted Fields</strong> in the browser so raw 16-digit PANs and CVVs go straight from the shopper's browser to Stripe, and the Java backend only ever sees an opaque token (<code>pm_1Pq8...</code>).</p>
+
+<pre><code>// Record DTO accepted by Spring MVC — NEVER accept raw cardNumber or cvv fields!
+public record CheckoutRequest(
+    @NotBlank @Pattern(regexp = "^pm_[A-Za-z0-9]{14,64}$")
+    String paymentMethodToken,
+
+    @NotBlank @Size(max = 64)
+    String idempotencyKey,
+
+    @NotEmpty @Size(max = 50)
+    List&lt;@Valid CartLineItemDto&gt; items,   // SKU + quantity ONLY — never accept unitPrice from client!
+
+    @Size(max = 24)
+    String couponCode
+) {}</code></pre>
+
+<div class="callout insight">
+  <span class="label">Insight</span>
+  Look closely at <code>CartLineItemDto</code>: it accepts <code>sku</code> and <code>quantity</code>, never <code>price</code>. Keeping card numbers in Stripe and prices on the server eliminates two catastrophic risks by design.
+</div>
+<div class="next"><a rel="prev" href="context-and-outbox.html">← 3.3 ThreadContext, SecurityContext &amp; Transactional Outbox</a><a rel="next" href="dfd-trust-boundaries.html">4.2 Data Flow Diagram (DFD) &amp; Trust Boundaries →</a></div>
+</article>
+</div>
+</main>
+</div>
+<script src="assets/lesson.js"></script>
+</body>
+</html>

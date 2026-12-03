@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="navy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price Tampering, TOCTOU Double-Spend &amp; Webhook Spoofing · Java E-Commerce Models</title>
+<script>(function(){try{var r=document.documentElement,p=new URLSearchParams(location.search),t=p.get("theme")||localStorage.getItem("java-ecom-course-theme")||"navy";r.setAttribute("data-theme",t==="white"?"white":"navy");var z=parseFloat(p.get("zoom")||localStorage.getItem("java-ecom-course-zoom"));if(z>=0.5&&z<=2)r.style.zoom=String(z)}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/lesson.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to lesson</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show topics">☰ Topics</button>
+  <a class="course" href="index.html">Java E-Commerce Models</a>
+  <span class="sep">/</span>
+  <p class="page-title">Price Tampering, TOCTOU Double-Spend &amp; Webhook Spoofing</p>
+  <div class="zoom-switch" role="group" aria-label="Zoom. This percentage stays on every lesson.">
+    <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+    <button type="button" class="zoom-pct" data-zoom="reset" aria-label="Reset zoom to 100%">100%</button>
+    <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+  </div>
+  <div class="theme-switch" role="group" aria-label="Theme">
+    <button type="button" data-theme="navy" aria-pressed="true">Navy</button>
+    <button type="button" data-theme="white" aria-pressed="false">White</button>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="side-search"><input type="search" placeholder="Search lessons  ( / )" aria-label="Search lessons" autocomplete="off"></div><p class="search-empty" hidden>No lesson title matches.</p><h2>Topics</h2><ol class="topics"><li class="topic" data-topic="start"><div class="topic-row"><a href="index.html"><span class="num">1</span><span>Start &amp; Architecture</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-start" aria-label="Show lessons in Start &amp; Architecture"></button></div><ol class="lessons" id="lessons-start"><li><a href="index.html"><span class="num">1.1</span><span>Home: Two Models, One Store</span></a></li><li><a href="request-journey.html"><span class="num">1.2</span><span>Anatomy of One Checkout Request</span></a></li></ol></li><li class="topic" data-topic="threads"><div class="topic-row"><a href="platform-threads.html"><span class="num">2</span><span>Request &amp; I/O Threading</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-threads" aria-label="Show lessons in Request &amp; I/O Threading"></button></div><ol class="lessons" id="lessons-threads"><li><a href="platform-threads.html"><span class="num">2.1</span><span>Servlet Thread-Per-Request (Tomcat Pool)</span></a></li><li><a href="virtual-threads.html"><span class="num">2.2</span><span>Java 21 Virtual Threads (Project Loom)</span></a></li><li><a href="db-connection-pools.html"><span class="num">2.3</span><span>HikariCP &amp; Database Connection Sizing</span></a></li></ol></li><li class="topic" data-topic="concurrency"><div class="topic-row"><a href="async-executors.html"><span class="num">3</span><span>Async &amp; Checkout Concurrency</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-concurrency" aria-label="Show lessons in Async &amp; Checkout Concurrency"></button></div><ol class="lessons" id="lessons-concurrency"><li><a href="async-executors.html"><span class="num">3.1</span><span>Bounded Executors, Bulkheads &amp; Kafka Consumers</span></a></li><li><a href="inventory-locking.html"><span class="num">3.2</span><span>Preventing Oversell: Optimistic, Pessimistic &amp; Atomic SQL</span></a></li><li><a href="context-and-outbox.html"><span class="num">3.3</span><span>ThreadContext, SecurityContext &amp; Transactional Outbox</span></a></li></ol></li><li class="topic" data-topic="dfd"><div class="topic-row"><a href="assets-and-actors.html"><span class="num">4</span><span>Threat Model Foundations</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-dfd" aria-label="Show lessons in Threat Model Foundations"></button></div><ol class="lessons" id="lessons-dfd"><li><a href="assets-and-actors.html"><span class="num">4.1</span><span>Assets, Threat Actors &amp; Security Goals</span></a></li><li><a href="dfd-trust-boundaries.html"><span class="num">4.2</span><span>Data Flow Diagram (DFD) &amp; Trust Boundaries</span></a></li><li><a href="stride-matrix.html"><span class="num">4.3</span><span>Applying STRIDE to Every E-Commerce Flow</span></a></li></ol></li><li class="topic open" data-topic="attacks"><div class="topic-row"><a href="auth-and-session-threats.html" aria-current="true"><span class="num">5</span><span>Java &amp; E-Commerce Attacks</span></a><button type="button" class="twist" aria-expanded="true" aria-controls="lessons-attacks" aria-label="Hide lessons in Java &amp; E-Commerce Attacks"></button></div><ol class="lessons" id="lessons-attacks"><li><a href="auth-and-session-threats.html"><span class="num">5.1</span><span>Authentication, JWT/Session &amp; IDOR Threats</span></a></li><li><a href="checkout-and-payment-threats.html" aria-current="page"><span class="num">5.2</span><span>Price Tampering, TOCTOU Double-Spend &amp; Webhook Spoofing</span></a></li><li><a href="java-jvm-vulns.html"><span class="num">5.3</span><span>Java-Specific Threats: Deserialization, Injection &amp; SSRF</span></a></li></ol></li><li class="topic" data-topic="hardening"><div class="topic-row"><a href="dos-and-thread-starvation.html"><span class="num">6</span><span>Threads × Threats Hardening</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-hardening" aria-label="Show lessons in Threads × Threats Hardening"></button></div><ol class="lessons" id="lessons-hardening"><li><a href="dos-and-thread-starvation.html"><span class="num">6.1</span><span>Thread Starvation, Slowloris &amp; Resource Exhaustion DoS</span></a></li><li><a href="observability-and-incident.html"><span class="num">6.2</span><span>JVM Thread Dumps, Security Audit Logs &amp; Runbook</span></a></li></ol></li><li class="topic" data-topic="glossary"><div class="topic-row"><a href="glossary.html"><span class="num">7</span><span>Glossary</span></a><button type="button" class="twist" aria-expanded="false" aria-controls="lessons-glossary" aria-label="Show lessons in Glossary"></button></div><ol class="lessons" id="lessons-glossary"><li><a href="glossary.html"><span class="num">7.1</span><span>Glossary</span></a></li></ol></li></ol><p class="note">Running system: CartCraft (Java 21 · Spring Boot 3.3 · PostgreSQL 16 · Redis 7 · Kafka · Stripe).</p></nav>
+<main id="content">
+<div class="card">
+<article class="lesson">
+<p class="eyebrow">Java &amp; E-Commerce Attacks · Lesson 5.2 · 2 of 3</p>
+<h1>Price Tampering, TOCTOU Double-Spend &amp; Webhook Spoofing</h1>
+<p class="point"><strong>Point of this page.</strong> E-commerce business-logic attacks exploit the gap between checking a rule on one thread and charging money or delivering goods on another.</p>
+<p>Automated scanners rarely catch business-logic flaws, yet they cause immediate financial loss. Three attacks dominate e-commerce bug-bounty reports:</p>
+<div class="cards wide">
+  <div class="mini">
+    <h3>1. Price &amp; Currency Drift</h3>
+    <p>Client submits <code>{"sku":"SKU-NVME-4TB","qty":1,"currency":"JPY"}</code> hoping the server charges <code>249 JPY</code> (~$1.65) instead of <code>249.00 USD</code>, or rounds fractional cents via <code>double</code> math.</p>
+  </div>
+  <div class="mini">
+    <h3>2. Parallel Coupon TOCTOU</h3>
+    <p>Attacker uses HTTP/2 single-packet multiplexing to fire 25 concurrent requests on 25 virtual threads with one <code>WELCOME50</code> promo code before the first request marks it used.</p>
+  </div>
+  <div class="mini">
+    <h3>3. Forged / Replayed Webhooks</h3>
+    <p>Attacker sends a fake POST to <code>/webhooks/stripe</code> claiming <code>payment_intent.succeeded</code>, or replays a legitimate webhook twice to credit wallet balance twice.</p>
+  </div>
+</div>
+
+<figure class="chart-block wide">
+  <h3>Defending Inbound Payment Webhooks: Raw-Body HMAC + Database Idempotency</h3>
+  <svg class="diagram" viewBox="0 0 900 185" role="img" aria-label="Webhook verification pipeline with HMAC signature, timestamp window, and unique event_id idempotency check">
+    <rect class="dbox warn" x="14" y="54" width="166" height="78" rx="8"/>
+    <text class="dtitle" x="97" y="84" text-anchor="middle">POST /webhooks</text>
+    <text class="dsub" x="97" y="104" text-anchor="middle">Raw payload +</text>
+    <text class="dsub" x="97" y="120" text-anchor="middle">Stripe-Signature</text>
+
+    <line class="darrow" x1="180" y1="93" x2="218" y2="93"/>
+    <polygon class="dhead" points="226,93 218,88 218,98"/>
+
+    <rect class="dbox good" x="228" y="44" width="204" height="98" rx="8"/>
+    <text class="tgood" x="330" y="72" text-anchor="middle">1. HMAC-SHA256</text>
+    <text class="dsub" x="330" y="94" text-anchor="middle">Constant-time MAC</text>
+    <text class="dsub" x="330" y="112" text-anchor="middle">|now - ts| &lt;= 300s</text>
+    <text class="dsub" x="330" y="129" text-anchor="middle">Else → 400 Reject</text>
+
+    <line class="darrow" x1="432" y1="93" x2="470" y2="93"/>
+    <polygon class="dhead" points="478,93 470,88 470,98"/>
+
+    <rect class="dbox good" x="480" y="44" width="204" height="98" rx="8"/>
+    <text class="tgood" x="582" y="72" text-anchor="middle">2. Idempotency Insert</text>
+    <text class="dcode" x="582" y="95" text-anchor="middle">INSERT processed_events</text>
+    <text class="dcode" x="582" y="113" text-anchor="middle">(event_id PK)</text>
+    <text class="dsub" x="582" y="130" text-anchor="middle">Duplicate → 200 No-Op</text>
+
+    <line class="darrow" x1="684" y1="93" x2="722" y2="93"/>
+    <polygon class="dhead" points="730,93 722,88 722,98"/>
+
+    <rect class="dbox" x="732" y="44" width="154" height="98" rx="8"/>
+    <text class="dtitle" x="809" y="72" text-anchor="middle">3. Amount Match</text>
+    <text class="dsub" x="809" y="95" text-anchor="middle">Verify paid cents</text>
+    <text class="dsub" x="809" y="113" text-anchor="middle">== order.totalCents</text>
+    <text class="tgood" x="809" y="131" text-anchor="middle">Mark PAID</text>
+  </svg>
+  <div class="legend">
+    <span><i style="background:var(--yellow)"></i>Untrusted Internet Inbound</span>
+    <span><i style="background:var(--green)"></i>Cryptographic &amp; Atomic DB Gates</span>
+    <span><i style="background:var(--accent)"></i>Final Invariant Verification</span>
+  </div>
+</figure>
+
+<h2>Worked Example: Money Math in Integer Cents + Idempotent Webhook Handler</h2>
+<p>Never represent money with <code>float</code> or <code>double</code> in Java (<code>0.1 + 0.2 == 0.30000000000000004</code>). Store integer minor units (<code>long totalCents = 24900L</code>) or <code>BigDecimal</code> with explicit <code>RoundingMode.HALF_UP</code>, and verify webhook signatures over the exact raw <code>byte[]</code> request body.</p>
+
+<pre><code>@PostMapping("/webhooks/stripe")
+public ResponseEntity&lt;Void&gt; handleStripeWebhook(
+        @RequestBody String rawPayload,
+        @RequestHeader("Stripe-Signature") String sigHeader) {
+
+    // 1. Cryptographically verify HMAC-SHA256 + 300-second replay window
+    Event event;
+    try {
+        event = Webhook.constructEvent(rawPayload, sigHeader, webhookSecret, 300L);
+    } catch (SignatureVerificationException e) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+    }
+
+    // 2. Atomic idempotency + state transition inside one short DB transaction
+    webhookTxService.processOnce(event);
+    return ResponseEntity.ok().build();
+}
+
+@Transactional
+public void processOnce(Event event) {
+    // INSERT INTO webhook_events(event_id) VALUES (?) ON CONFLICT DO NOTHING
+    if (webhookEventRepo.insertIfAbsent(event.getId()) == 0) {
+        return; // Already processed by another thread or Stripe retry!
+    }
+    if ("payment_intent.succeeded".equals(event.getType())) {
+        PaymentIntent pi = (PaymentIntent) event.getDataObjectDeserializer().getObject().orElseThrow();
+        Order order = orderRepo.findByIdForUpdate(pi.getMetadata().get("order_id"));
+        if (pi.getAmountReceived() != order.getTotalCents() || !"usd".equalsIgnoreCase(pi.getCurrency())) {
+            throw new SecurityAlertException("Amount/currency mismatch on order " + order.getId());
+        }
+        order.markPaid(pi.getId());
+    }
+}</code></pre>
+<div class="next"><a rel="prev" href="auth-and-session-threats.html">← 5.1 Authentication, JWT/Session &amp; IDOR Threats</a><a rel="next" href="java-jvm-vulns.html">5.3 Java-Specific Threats: Deserialization, Injection &amp; SSRF →</a></div>
+</article>
+</div>
+</main>
+</div>
+<script src="assets/lesson.js"></script>
+</body>
+</html>
